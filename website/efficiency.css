@@ -1,0 +1,632 @@
+/* Workflow Economics & 68% Token Savings Section (#efficiency) */
+#efficiency.efficiency-section {
+  background: #ffffff;
+  color: #16201a;
+  border-top: 1px solid #b6bdb3;
+  padding: clamp(48px, 6.5vw, 96px) 6vw;
+}
+
+#efficiency :where(header, footer) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#efficiency :where(button) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+}
+
+#efficiency :where(p) {
+  margin: 0;
+  max-width: none;
+}
+
+.eff-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* Masthead + Stacked-Paper KPI Stamp */
+.eff-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.95fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 28px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 26px;
+}
+
+.eff-title-col {
+  min-width: 0;
+}
+
+.eff-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.eff-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.eff-badge {
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #545344;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#eff-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.6vw, 86px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#eff-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#eff-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.17em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.eff-lead {
+  font-size: clamp(16px, 1.2vw, 18.5px);
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 56ch;
+}
+
+/* KPI Stamp Card */
+.eff-stamp-card {
+  position: relative;
+  min-width: 0;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 22px 24px 18px;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.eff-stamp-card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 10%;
+  width: 78px;
+  height: 20px;
+  background: #d7caa9d1;
+  transform: rotate(-3.5deg);
+  clip-path: polygon(2% 0, 100% 3%, 97% 100%, 0 95%);
+}
+
+.eff-kpi-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed #8b8976;
+}
+
+.eff-kpi-num {
+  font: 650 clamp(44px, 4.4vw, 62px)/0.95 Georgia, serif;
+  letter-spacing: -0.04em;
+  color: #16201a;
+  padding: 4px 10px;
+  background: linear-gradient(176deg, transparent 36%, #c0ed78 37% 88%, transparent 89%);
+}
+
+.eff-kpi-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.eff-kpi-meta small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #405820;
+}
+
+.eff-kpi-meta strong {
+  font: italic 400 19px/1.2 Georgia, serif;
+  color: #16201a;
+}
+
+.eff-meter-bars {
+  margin-top: 14px;
+  display: grid;
+  gap: 11px;
+}
+
+.eff-bar-lbl {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font: 600 12.5px/1.35 Consolas, monospace;
+  color: #32362d;
+  margin-bottom: 5px;
+}
+
+.eff-track {
+  width: 100%;
+  height: 11px;
+  background: #e6e0cf;
+  border: 1px solid #9d9783;
+  overflow: hidden;
+}
+
+.eff-fill {
+  display: block;
+  height: 100%;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eff-fill.is-raw {
+  background: #9f5a38;
+}
+
+.eff-fill.is-ng {
+  background: #637a35;
+  box-shadow: inset 0 0 0 1px #405820;
+}
+
+.eff-footnote {
+  display: block;
+  margin-top: 12px;
+  font: 11.5px/1.4 Consolas, monospace;
+  letter-spacing: 0.03em;
+  color: #5c5a4b;
+}
+
+/* Interactive Stage Tabs inside Comparator */
+.eff-comparator {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eff-stage-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.eff-stage-tab {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 14px !important;
+  background: #f5f2e8 !important;
+  color: #4b4d40 !important;
+  border: 1px dashed #9d9783 !important;
+  border-radius: 2px !important;
+  font: 600 14.5px/1.25 "Segoe UI", Arial, sans-serif !important;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+}
+
+.eff-stage-tab span {
+  font: 700 11.5px/1 Consolas, monospace;
+  padding: 4px 6px;
+  background: #fffcf3;
+  border: 1px solid #bdb7a4;
+  color: #535343;
+}
+
+.eff-stage-tab:hover {
+  border-color: #232c23 !important;
+  color: #16201a !important;
+}
+
+.eff-stage-tab[aria-selected="true"] {
+  background: #fbf6e9 !important;
+  color: #16201a !important;
+  border: 1px solid #232c23 !important;
+  font-family: Georgia, serif !important;
+  font-style: italic;
+  font-size: 16px !important;
+  box-shadow: 2px 3px 0 #232c23;
+  transform: translateY(-2px);
+  background-image: linear-gradient(176deg, transparent 60%, #c0ed78 61% 89%, transparent 90%) !important;
+}
+
+.eff-stage-tab[aria-selected="true"] span {
+  background: #232c23;
+  border-color: #232c23;
+  color: #c0ed78;
+  font-style: normal;
+}
+
+/* Side-by-side Transcript Sheets */
+.eff-sheets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.eff-sheet {
+  border: 1px solid #8c8673;
+  padding: clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.eff-sheet.is-cluttered {
+  background: #f6f2e8;
+  border-style: dashed;
+}
+
+.eff-sheet.is-clean {
+  background: #fbf6e9;
+  border: 1px solid #545344;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.eff-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 13px !important;
+  border-bottom: 1px solid #b5af9b !important;
+}
+
+.eff-sheet-head small {
+  display: block;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #535343;
+}
+
+.eff-sheet-head h3 {
+  margin: 4px 0 0;
+  font: 400 clamp(20px, 1.9vw, 27px)/1.15 Georgia, serif;
+  color: #16201a;
+}
+
+.eff-chip {
+  font: 700 11.5px/1.2 Consolas, monospace;
+  padding: 5px 9px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.eff-chip.is-warn {
+  background: #f3e4dc;
+  border-color: #b7775b;
+  color: #7c3518;
+}
+
+.eff-chip.is-ok {
+  background: #c0ed78;
+  border-color: #405820;
+  color: #16201a;
+}
+
+/* Visual Mascot Stage inside Comparator Boxes */
+.eff-sheet-visual {
+  display: grid;
+  grid-template-columns: minmax(140px, 195px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 6px 2px 14px;
+  border-bottom: 1px dashed #9d9783;
+}
+
+#efficiency .eff-sheet-mascot {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 15vw, 182px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.eff-visual-callout {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eff-visual-callout small {
+  font: 700 10.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #535343;
+}
+
+.eff-visual-callout strong {
+  font: italic 700 19px/1.15 Georgia, serif;
+  color: #16201a;
+}
+
+.eff-sheet.is-cluttered .eff-visual-callout strong {
+  color: #7c3518;
+}
+
+.eff-sheet.is-clean .eff-visual-callout strong {
+  display: inline-block;
+  width: fit-content;
+  background: linear-gradient(176deg, transparent 56%, #c0ed78 57% 90%, transparent 91%);
+}
+
+.eff-visual-callout p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #36392e;
+}
+
+/* Transcript Bubbles inside Comparator */
+.eff-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.eff-turn {
+  padding: 11px 13px;
+  border: 1px solid #c9c3af;
+  background: #fffdf7;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #24251e;
+}
+
+.eff-turn.is-user {
+  background: #eae4d4;
+  border-color: #a9a28e;
+}
+
+.eff-turn.is-mcp {
+  background: #eff4df;
+  border-color: #829c4c;
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  color: #2d4217;
+}
+
+.eff-turn.is-alert {
+  background: #f7eae3;
+  border-color: #c5896e;
+  color: #6f2d14;
+}
+
+.eff-turn-role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #535343;
+}
+
+.eff-turn-tag {
+  font-weight: 700;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.eff-turn.is-alert .eff-turn-tag {
+  background: #fff7f3;
+  color: #873b1f;
+  border-color: #c98f76;
+}
+
+.eff-turn.is-mcp .eff-turn-tag {
+  background: #c0ed78;
+  color: #16201a;
+  border-color: #5d7830;
+}
+
+.eff-turn-text {
+  overflow-wrap: anywhere;
+}
+
+.eff-keystroke {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  margin-right: 6px;
+  background: #232c23;
+  color: #c0ed78;
+  font: 700 12px/1.35 Consolas, monospace;
+}
+
+/* Bottom Receipt Meter on Each Sheet */
+.eff-receipt {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding-top: 12px !important;
+  border-top: 1px dashed #8b8976 !important;
+}
+
+.eff-receipt small {
+  display: block;
+  font: 700 10.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.07em;
+  color: #585b4c;
+  margin-bottom: 2px;
+}
+
+.eff-receipt span {
+  display: block;
+  font: 600 13.5px/1.35 "Segoe UI", Arial, sans-serif;
+  color: #16201a;
+}
+
+.eff-sheet.is-cluttered .eff-receipt span {
+  color: #7c3518;
+}
+
+.eff-sheet.is-clean .eff-receipt span {
+  color: #2f4616;
+}
+
+/* 4 Core Guarantees Strip */
+.eff-pillars {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 3px double #5d5b4e;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eff-pillar {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 18px;
+  box-shadow: 2px 3px 0 #d5d0bf;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eff-pillar-visual {
+  position: relative;
+  height: clamp(150px, 15vw, 192px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 8px 0;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed #9d9783;
+  isolation: isolate;
+}
+
+.eff-pillar-visual::before {
+  content: "";
+  position: absolute;
+  width: 72%;
+  height: 70%;
+  bottom: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 237, 120, 0.34) 0%, rgba(192, 237, 120, 0) 70%);
+  z-index: -1;
+}
+
+#efficiency .eff-pillar-visual img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 182px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.eff-pillar small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.07em;
+  color: #405820;
+}
+
+.eff-pillar h3 {
+  margin: 0;
+  font: italic 400 22px/1.15 Georgia, serif;
+  color: #16201a;
+}
+
+.eff-pillar p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #35382e;
+}
+
+.eff-pillar code {
+  font: 700 12.5px/1.2 Consolas, monospace;
+  padding: 1px 5px;
+  background: #eff4df;
+  border: 1px solid #b6c78c;
+  color: #2c4014;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .eff-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .eff-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .eff-sheets {
+    grid-template-columns: 1fr;
+  }
+
+  .eff-stage-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .eff-pillars,
+  .eff-receipt,
+  .eff-stage-bar,
+  .eff-sheet-visual {
+    grid-template-columns: 1fr;
+  }
+
+  #efficiency .eff-sheet-mascot {
+    height: 155px;
+  }
+
+  .eff-visual-callout {
+    text-align: center;
+    align-items: center;
+  }
+
+  .eff-stamp-card,
+  .eff-sheet,
+  .eff-pillar {
+    padding: 15px;
+  }
+}
+

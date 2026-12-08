@@ -1,0 +1,854 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoGyaan — An Ad Director’s Storyboard &amp; Local MCP Studio for Claude Code, Codex &amp; Antigravity</title>
+<meta name="description" content="Free open-source MCP server and Director’s Workbench for ad makers. Direct storyboards with 1/2/3 choices, cut 68% output tokens, and compile prompts for Kling, Veo, and Runway.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="MD Gohar Khan">
+<meta name="theme-color" content="#16201a">
+<link rel="canonical" href="https://usenogyaan.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoGyaan">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="NoGyaan — A Storyboard Studio for Ad Makers (Claude Code, Codex &amp; Antigravity)">
+<meta property="og:description" content="Plan multi-shot video ads with single-keystroke choices, locked @CHAR_01 / @PROD_01 continuity, 68% fewer output tokens, and single-take diffusion prompts.">
+<meta property="og:url" content="https://usenogyaan.com/">
+<meta property="og:image" content="https://usenogyaan.com/stills/nogyaan-social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NoGyaan film director pointing from candidate storyboard options to an approved shot alongside Claude and Codex mascots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NoGyaan — Ad Director’s Storyboard &amp; Local MCP Studio">
+<meta name="twitter:description" content="Steer AI video ads with 1, 2, 3 keystrokes in Claude Code, Codex, Antigravity, and Claude Desktop. Free local MCP v2.1.2.">
+<meta name="twitter:image" content="https://usenogyaan.com/stills/nogyaan-social-preview.jpg">
+<meta name="twitter:image:alt" content="NoGyaan storyboard studio for ad makers">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://usenogyaan.com/#organization",
+      "name": "NoGyaan",
+      "url": "https://usenogyaan.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://usenogyaan.com/favicon-192.png",
+        "width": 192,
+        "height": 192
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "MD Gohar Khan",
+        "url": "https://gauhar.vercel.app"
+      },
+      "sameAs": [
+        "https://github.com/Gauhar-1/nogyaan",
+        "https://www.npmjs.com/package/nogyaan"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://usenogyaan.com/#website",
+      "name": "NoGyaan",
+      "url": "https://usenogyaan.com/",
+      "publisher": { "@id": "https://usenogyaan.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://usenogyaan.com/#software",
+      "name": "NoGyaan MCP Server & Studio Workbench",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "AI Video Production & Storyboarding MCP Server",
+      "softwareVersion": "2.1.2",
+      "operatingSystem": "Windows, macOS, Linux",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://usenogyaan.com/",
+      "downloadUrl": "https://github.com/Gauhar-1/nogyaan/releases",
+      "installUrl": "https://usenogyaan.com/#setup",
+      "screenshot": "https://usenogyaan.com/stills/nogyaan-social-preview.jpg",
+      "publisher": { "@id": "https://usenogyaan.com/#organization" },
+      "description": "An open-source MCP server and local Director's Workbench that turns 1/2/3 keystroke choices in Claude Code, Codex, Antigravity, or Claude Desktop into locked Asset Bibles, INGRESS-to-EGRESS continuity, and single-take prompts for Kling 3.0, Veo 3.1, Runway Gen-4.5, and Seedance.",
+      "featureList": [
+        "Single-keystroke 1/2/3/R decision branching",
+        "Automatic pruning of rejected story options saving 68% output tokens",
+        "Locked Asset Bible references (@CHAR_01, @PROD_01, @BG_01)",
+        "INGRESS to EGRESS temporal continuity handshake across shots",
+        "Live Director's Treatment preview on localhost:4321 and PDF export",
+        "Install NoGyaan prompt for Claude Code, Codex, and Antigravity plus .mcpb extension for Claude Desktop"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://usenogyaan.com/#setup"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://usenogyaan.com/#product",
+      "name": "NoGyaan",
+      "brand": { "@id": "https://usenogyaan.com/#organization" },
+      "description": "Local MCP video ad director and Director's Workbench (Free Open-Source v2.1.2) with upcoming BYOK Cloud Studio and Founding Studio workspace tiers.",
+      "image": "https://usenogyaan.com/stills/nogyaan-social-preview.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://usenogyaan.com/pricing"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://usenogyaan.com/#launch-film",
+      "name": "Inside NoGyaan Studio — 60-Second Workflow Walkthrough",
+      "description": "See how a raw ad brief moves from single-keystroke choices in chat into a locked Asset Bible, spatial continuity, and a complete Director's Treatment.",
+      "thumbnailUrl": "https://usenogyaan.com/stills/launch-thumbnail.jpg",
+      "contentUrl": "https://youtu.be/bKOo3xw61Eg",
+      "embedUrl": "https://www.youtube.com/embed/bKOo3xw61Eg",
+      "duration": "PT1M0S",
+      "publisher": { "@id": "https://usenogyaan.com/#organization" }
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://usenogyaan.com/stills/nogyaan-social-preview.jpg",
+      "width": 1200,
+      "height": 630,
+      "caption": "NoGyaan storyboard studio hero banner with film director, storyboard pinboard, Claude, and Codex mascots"
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to install and direct a video ad with NoGyaan locally",
+      "totalTime": "PT2M",
+      "tool": [
+        { "@type": "HowToTool", "name": "Node.js >= 18 and npm" },
+        { "@type": "HowToTool", "name": "Claude Code, Codex, Antigravity, or Claude Desktop" }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Install NoGyaan MCP in your AI assistant",
+          "text": "Copy the Install NoGyaan prompt for Claude Code, Codex, or Antigravity, or install the v2.1.2 .mcpb extension bundle inside Claude Desktop Settings > Extensions."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Choose a storytelling preset and steer with 1, 2, or 3",
+          "text": "Pick a cartridge such as /preset-indian-d2c-story, /preset-dev-product-launch, or /preset-tiktok-ugc-hook and reply with single keystrokes 1, 2, 3, or R while unpicked options are pruned."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Export locked single-take prompts in NoGyaan Studio",
+          "text": "Open the local Studio workbench at localhost:4321 to review locked @CHAR_01 / @PROD_01 references and copy single-take prompts for Kling 3.0, Veo 3.1, Runway Gen-4.5, or Seedance."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://usenogyaan.com/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is NoGyaan and how does it work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NoGyaan is an open-source Model Context Protocol (MCP) server and local Director's Workbench that turns short 1, 2, 3 keystroke choices in AI chat into structured multi-shot video storyboards, locked visual asset tags (@CHAR_01, @PROD_01, @BG_01), and single-take AI video prompts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does NoGyaan save 68% output tokens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instead of generating 2,000-word walls of Markdown text on every turn, NoGyaan enforces two-sentence directional prompts, physically deletes rejected 1/2/3 story options from session state after each pick, and renders full scripts cleanly inside local NoGyaan Studio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install NoGyaan in Claude Code, Codex, Antigravity, or Claude Desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the Install NoGyaan prompt from the Local Setup section into Claude Code, Codex, or Antigravity (~/.gemini/config/mcp_config.json via npx -y nogyaan@2.1.2 serve). For Claude Desktop, download the v2.1.2 .mcpb bundle from GitHub Releases and install it via Settings > Extensions > Advanced settings > Install Extension."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which AI video models does NoGyaan compile prompts for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NoGyaan's Deferred DP Suite compiles single-vector camera movements, locked eyelines, lighting coordinates, and INGRESS-to-EGRESS continuity handshakes formatted for Kling 3.0, Google Veo 3.1, Runway Gen-4.5, and Seedance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is NoGyaan free right now, and what is in the Cloud plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Local NoGyaan MCP (v2.1.2) and the local Studio workbench are 100% free and MIT-licensed today. Hosted Cloud Studio ($49/mo), Founding Studio ($29/mo for the first 5-10 studios), and Agency Scale ($129/mo) add cloud node workspaces, unbranded client review magic links, Cloudflare R2 storage, and FCPXML exports under a strict Bring-Your-Own-Key (BYOK) model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does NoGyaan prevent character and prop drift across shots?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NoGyaan separates story branching from cinematography, locks canonical @CHAR_01, @PROD_01, and @BG_01 asset descriptions after Scene 4, and writes each shot's physical EGRESS resting pose into the next shot's INGRESS starting pose."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="sequence.css"><link rel="stylesheet" href="study.css"><link rel="stylesheet" href="opening.css"><link rel="stylesheet" href="carousel.css"><link rel="stylesheet" href="claude-chat.css"><link rel="stylesheet" href="direct-section.css"><link rel="stylesheet" href="studio-view.css"><link rel="stylesheet" href="efficiency.css"><link rel="stylesheet" href="film.css"><link rel="stylesheet" href="presets.css"><link rel="stylesheet" href="sections.css"><script defer src="board.js"></script><script defer src="flow.js"></script><script defer src="studio-view.js"></script><script defer src="efficiency.js"></script><script defer src="presets.js"></script><script defer src="waitlist-widget.js"></script></head><body>
+<header><a class="brand" href="#top">nogyaan<span>.</span></a><nav><a href="#board">Storyboard</a><a href="#direct-study">Direct</a><a href="#studio">Studio</a><a href="#film">Launch film</a><a href="pricing.html">Pricing</a><a class="navcta" href="#setup">Get NoGyaan</a></nav></header>
+<main id="top"><section class="cover director-cover" aria-labelledby="cover-title">
+  <div class="director-copy">
+    <h1 id="cover-title"><span>A storyboard</span> <span>studio for</span> <i>ad makers.</i></h1>
+    <p>Pick your shots in Claude Code or Codex. NoGyaan keeps each choice on a local storyboard, ready for the next revision.</p>
+    <a href="#board">Explore a sample storyboard</a>
+  </div>
+  <figure class="director-scene" aria-label="The NoGyaan director points from three opening ideas to the selected shot on the storyboard. Claude and Codex record the choice in their notebooks.">
+    <img class="pinboard" src="stills/mascot-storyboard.webp" width="900" height="600" alt="NoGyaan storyboard pinboard comparing three opening frames and linking the winning frame into a four-beat sequence" fetchpriority="high" decoding="async">
+    <img class="note-claude" src="stills/mascot-claude.webp" width="900" height="984" alt="Claude Code assistant mascot taking storyboard notes on a paper pad" decoding="async">
+    <img class="note-codex" src="stills/mascot-codex.webp" width="900" height="1350" alt="Codex assistant mascot logging shot choices in a notebook" decoding="async">
+    <img class="director" src="stills/mascot-director.webp" width="900" height="1350" alt="NoGyaan ad director pointing from candidate options to the approved storyboard shot" decoding="async">
+  </figure>
+</section>
+<section id="board" class="sequence" aria-labelledby="flow-title">
+<div class="pick-desk"><div class="pick-head"><div><small>Starting Line / Director’s storyboard</small><h2 id="flow-title">Before the <i>gun.</i></h2></div><blockquote><small>Creative brief</small>Introduce a sprint spike. Make us feel the moment before the race begins.</blockquote></div>
+<div class="candidate-row"><h3>Which frame opens the film?</h3><div class="pick-cards" role="group" aria-label="Scene one opening">
+<button type="button" aria-pressed="false"><img src="stills/graphite-laces.webp" width="560" height="560" alt="Pencil sketch of fingers tightening carbon sprint spike laces before the race" loading="lazy" decoding="async"><b>Pull tight</b></button>
+<button type="button" aria-pressed="false"><img src="stills/graphite-breath.webp" width="560" height="560" alt="Pencil sketch of a sprinter closing her eyes and drawing one calm breath" loading="lazy" decoding="async"><b>One breath</b></button>
+<button type="button" aria-pressed="false"><img src="stills/graphite-blocks.webp" width="560" height="560" alt="Pencil sketch of the runner settling spikes into starting blocks" loading="lazy" decoding="async"><b>On your marks</b></button></div></div>
+<h3>Your storyboard</h3><div class="cut-strip treatment-strip">
+<figure><div class="receiving-frame"><span>Choose an opening above</span><img id="picked-image" width="560" height="560" hidden alt=""></div><figcaption>01 / <b id="picked-title" aria-live="polite">Open frame</b></figcaption></figure>
+<figure><img src="stills/graphite-stride.webp" width="560" height="560" alt="Pencil storyboard sketch of the sprinter pushing off the starting blocks" loading="lazy" decoding="async"><figcaption>02 / Proposed · First stride</figcaption></figure>
+<figure><img src="stills/graphite-bend.webp" width="560" height="560" alt="Overhead pencil storyboard sketch of the runner leaning into the track bend" loading="lazy" decoding="async"><figcaption>03 / Proposed · The bend</figcaption></figure>
+<figure><img src="stills/graphite-relief.webp" width="560" height="560" alt="Pencil storyboard sketch of the sprinter smiling after crossing the finish line" loading="lazy" decoding="async"><figcaption>04 / Proposed · Release</figcaption></figure>
+</div><button type="button" id="continue-scene" disabled>Continue to scene 2 in chat</button></div></section>
+<section id="direct-study" class="direct-section" aria-labelledby="direct-title">
+<div class="direct-shell">
+  <div class="direct-head">
+    <div class="direct-title-col">
+      <div class="direct-eyebrow">
+        <small>Direction room // Interactive chat</small>
+        <span class="direct-badge">No setup needed</span>
+      </div>
+      <h2 id="direct-title">Direct a campaign<br><i>in chat.</i></h2>
+      <p class="treatment-guide">Local interactive demo. Type <kbd>1</kbd>, <kbd>2</kbd>, or <kbd>3</kbd> and press <kbd>Enter</kbd> to approve a direction, or <kbd>R</kbd> to branch alternatives. Your treatment records every approved choice as you go.</p>
+    </div>
+    <aside class="direct-callsheet" aria-label="Session controls and shortcuts">
+      <div class="callsheet-keys">
+        <small>Keystroke controls</small>
+        <div class="keycap-row">
+          <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick</span>
+          <span><kbd>R</kbd> alternatives</span>
+          <span><kbd>Enter</kbd> send</span>
+        </div>
+      </div>
+      <div class="session-loader">
+        <label for="session-sample">Explore a completed session</label>
+        <div class="loader-controls">
+          <select id="session-sample"><option>Starting Line</option><option>ChaiWaale</option><option>PulseCode</option></select>
+          <button type="button" id="load-sample">Load sample →</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <ol id="phases" aria-label="Production stages"><li>Brief</li><li>Story</li><li>Scenes</li><li>Assets</li><li>Shots</li><li>Studio</li></ol>
+  <div class="flow-layout"><div id="desk"></div></div>
+  <section class="session-results" aria-labelledby="results-title"><div class="results-head"><h3 id="results-title">The shot <i>board.</i></h3><p id="results-note"></p></div><div id="results-grid"></div></section>
+  <aside class="flow-note"><h3>Why keep the plan in Studio?</h3><p>Read the approved story without asking for another recap. Short choices keep chat focused, and saved decisions give Claude a record to consult when you revise one shot. Actual token usage depends on the model and workflow.</p></aside>
+</div>
+</section>
+<section id="studio" class="studio-showcase" aria-labelledby="studio-title">
+<div class="studio-shell">
+  <div class="studio-intro">
+    <div class="studio-title-col">
+      <div class="studio-eyebrow">
+        <small>NOGYAAN STUDIO // LOCAL WORKBENCH PREVIEW</small>
+        <span class="studio-badge">Live treatment sync</span>
+      </div>
+      <h2 id="studio-title">The Director’s Treatment,<br><i>assembled</i> shot by shot.</h2>
+      <p class="studio-lead">Every choice locked in Claude or Codex updates your local Studio workbench in real time. Browse the sample production below, or direct your own version above and watch it populate live here.</p>
+    </div>
+    <aside class="studio-sync-card" aria-label="Studio sync status">
+      <small class="studio-card-lbl">WORKBENCH CONNECTION</small>
+      <p class="studio-card-copy">Read the approved story without asking for another recap. Copy ready-to-paste SOTA video payloads or export a Director’s Treatment.</p>
+      <div id="studio-sync-banner" class="studio-sync-banner"></div>
+    </aside>
+  </div>
+  <div id="nogyaan-studio-mount"></div>
+</div>
+</section>
+<section id="efficiency" class="efficiency-section" aria-labelledby="eff-title">
+<div class="eff-shell">
+  <div class="eff-head">
+    <div class="eff-title-col">
+      <div class="eff-eyebrow">
+        <small>WORKFLOW ECONOMICS // CLAUDE CODE &amp; CODEX</small>
+        <span class="eff-badge">Zero babysitting</span>
+      </div>
+      <h2 id="eff-title">Less guiding.<br><i>68% fewer</i> output tokens.</h2>
+      <p class="eff-lead">Directing a 4-scene, 8-shot ad in plain chat means endless corrections, drifting characters, and bloated replies. NoGyaan turns every step into one keystroke, prunes rejected branches, and moves the full script to Studio.</p>
+    </div>
+    <aside class="eff-stamp-card" aria-label="Measured output token comparison">
+      <div class="eff-kpi-row">
+        <span class="eff-kpi-num">68%</span>
+        <div class="eff-kpi-meta">
+          <small>Output tokens saved</small>
+          <strong>No essays. Only your next choice.</strong>
+        </div>
+      </div>
+      <div class="eff-meter-bars">
+        <div class="eff-bar-row">
+          <div class="eff-bar-lbl"><span>Standard AI chat</span><span>~4,800 tokens</span></div>
+          <div class="eff-track"><span class="eff-fill is-raw" id="eff-bar-raw" style="width:100%"></span></div>
+        </div>
+        <div class="eff-bar-row">
+          <div class="eff-bar-lbl"><span>With NoGyaan MCP</span><span id="eff-bar-ng-val">~1,530 tokens</span></div>
+          <div class="eff-track"><span class="eff-fill is-ng" id="eff-bar-ng" style="width:32%"></span></div>
+        </div>
+      </div>
+      <small class="eff-footnote">*Representative 4-scene, 8-shot ad session; actual usage varies by model and brief.</small>
+    </aside>
+  </div>
+
+  <div class="eff-comparator" id="eff-comparator">
+    <div class="eff-stage-bar" role="tablist" aria-label="Compare workflow stages">
+      <button type="button" class="eff-stage-tab" role="tab" aria-selected="true" data-eff-step="0"><span>01</span> Brief &amp; Theme</button>
+      <button type="button" class="eff-stage-tab" role="tab" aria-selected="false" data-eff-step="1"><span>02</span> Scene Branching</button>
+      <button type="button" class="eff-stage-tab" role="tab" aria-selected="false" data-eff-step="2"><span>03</span> Cast &amp; Props</button>
+      <button type="button" class="eff-stage-tab" role="tab" aria-selected="false" data-eff-step="3"><span>04</span> Shot Revision</button>
+    </div>
+
+    <div class="eff-sheets">
+      <article class="eff-sheet is-cluttered" aria-label="Without NoGyaan">
+        <header class="eff-sheet-head">
+          <div>
+            <small>WITHOUT NOGYAAN</small>
+            <h3>Unstructured Claude / Codex chat</h3>
+          </div>
+          <span class="eff-chip is-warn" id="eff-raw-chip">~1,200 out tokens</span>
+        </header>
+        <div class="eff-sheet-visual">
+          <img class="eff-sheet-mascot" src="stills/mascot-eff-cluttered.webp" width="919" height="792" alt="Claude and Codex mascots tangled in crossed-out filmstrips and paper clutter" loading="lazy" decoding="async">
+          <div class="eff-visual-callout">
+            <small>VISUAL SUMMARY</small>
+            <strong id="eff-raw-visual-title">Essays instead of options</strong>
+            <p id="eff-raw-visual-note">Both assistants dump long scripts early—forcing constant re-guiding.</p>
+          </div>
+        </div>
+        <div class="eff-transcript" id="eff-raw-log"></div>
+        <footer class="eff-receipt">
+          <div><small>CONTEXT STATE</small><span id="eff-raw-state">All rejected drafts remain active</span></div>
+          <div><small>GUIDING EFFORT</small><span id="eff-raw-effort">Constant reminders needed</span></div>
+        </footer>
+      </article>
+
+      <article class="eff-sheet is-clean" aria-label="With NoGyaan MCP">
+        <header class="eff-sheet-head">
+          <div>
+            <small>WITH NOGYAAN MCP</small>
+            <h3>Single-keystroke directed chat</h3>
+          </div>
+          <span class="eff-chip is-ok" id="eff-ng-chip">~380 out tokens · −68%</span>
+        </header>
+        <div class="eff-sheet-visual">
+          <img class="eff-sheet-mascot" src="stills/mascot-eff-directed.webp" width="877" height="668" alt="Claude and Codex mascots holding one crisp lime-checked storyboard card" loading="lazy" decoding="async">
+          <div class="eff-visual-callout">
+            <small>VISUAL SUMMARY</small>
+            <strong id="eff-ng-visual-title">One card, one keystroke</strong>
+            <p id="eff-ng-visual-note">NoGyaan keeps replies to 2 sentences and sends the plan to Studio.</p>
+          </div>
+        </div>
+        <div class="eff-transcript" id="eff-ng-log"></div>
+        <footer class="eff-receipt">
+          <div><small>CONTEXT STATE</small><span id="eff-ng-state">Rejected options pruned from state</span></div>
+          <div><small>GUIDING EFFORT</small><span id="eff-ng-effort">1 keystroke · zero re-explaining</span></div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="eff-pillars" aria-label="Four workflow guarantees">
+    <article class="eff-pillar">
+      <div class="eff-pillar-visual">
+        <img src="stills/mascot-eff-easy.webp" width="591" height="926" alt="Director mascot calmly pressing one oversized lime 1 keycap" loading="lazy" decoding="async">
+      </div>
+      <small>01 // EASY WORKFLOW</small>
+      <h3>No constant guiding.</h3>
+      <p>Skip writing multi-paragraph prompts every turn. Reply <code>1</code>, <code>2</code>, <code>3</code>, <code>R</code>, or <code>N</code>—NoGyaan steers Claude and Codex cleanly through every stage.</p>
+    </article>
+    <article class="eff-pillar">
+      <div class="eff-pillar-visual">
+        <img src="stills/mascot-eff-lock.webp" width="595" height="846" alt="Codex mascot hugging a lime padlock clipped to a portrait card and film frame" loading="lazy" decoding="async">
+      </div>
+      <small>02 // ZERO HALLUCINATION</small>
+      <h3>Locked cast &amp; continuity.</h3>
+      <p>Strict FSM stage locks, canonical <code>@CHAR_01</code> / <code>@PROD_01</code> / <code>@BG_01</code> refs, and <code>INGRESS → EGRESS</code> bridges prevent faces and props from morphing.</p>
+    </article>
+    <article class="eff-pillar">
+      <div class="eff-pillar-visual">
+        <img src="stills/mascot-eff-tokens.webp" width="912" height="831" alt="Claude mascot snipping a long messy receipt scroll down to one highlighted slip" loading="lazy" decoding="async">
+      </div>
+      <small>03 // −68% OUTPUT TOKENS</small>
+      <h3>No wasted output prose.</h3>
+      <p>2-sentence chat turns replace 2,000-word walls of text, cutting unnecessary output tokens by 68% across a full multi-shot ad.</p>
+    </article>
+    <article class="eff-pillar">
+      <div class="eff-pillar-visual">
+        <img src="stills/mascot-eff-prune.webp" width="789" height="850" alt="Director mascot tossing crumpled drafts into a bin while holding one framed shot" loading="lazy" decoding="async">
+      </div>
+      <small>04 // ZERO CLUTTER</small>
+      <h3>Clean, pruned chat thread.</h3>
+      <p>Unpicked story angles are deleted from state and approved scripts live in Studio—so you never scroll past dead ideas to find your shot.</p>
+    </article>
+  </div>
+</div>
+</section>
+<section id="film" class="film-showcase" aria-labelledby="film-title">
+<div class="film-shell">
+  <div class="film-editorial">
+    <div class="film-eyebrow">
+      <small>NOGYAAN // LAUNCH FILM</small>
+      <span class="film-badge">60-sec walkthrough</span>
+    </div>
+    <h2 id="film-title">Inside<br><i>NoGyaan</i> Studio.</h2>
+    <p class="film-lead">Watch how a raw ad brief moves from single-keystroke choices in chat into a locked Asset Bible, spatial continuity, and a complete Director’s Treatment.</p>
+    <ol class="film-chapters" aria-label="Launch film highlights">
+      <li><span>00:00</span><div><strong>Branch in chat</strong><small>Pick 1, 2, or 3 without writing essay prompts.</small></div></li>
+      <li><span>00:22</span><div><strong>Lock cast &amp; set</strong><small>Freeze @CHAR_01, @PROD_01, and @BG_01 references.</small></div></li>
+      <li><span>00:44</span><div><strong>Export Studio</strong><small>Copy single-take prompts or save treatment PDF.</small></div></li>
+    </ol>
+  </div>
+  <figure class="film-slate-frame">
+    <div class="film-slate-top">
+      <span>REEL 01 // LAUNCH.MP4</span>
+      <span>16:9 WORKFLOW</span>
+    </div>
+    <div class="film-monitor">
+      <video id="launch-video" controls playsinline preload="metadata" aria-label="NoGyaan Studio launch film" poster="stills/launch-thumbnail.jpg" src="launch.mp4"></video>
+    </div>
+    <figcaption class="film-slate-foot">
+      <span>Take 01 · Brief → Chat → Studio</span>
+      <a href="https://youtu.be/bKOo3xw61Eg?si=90SjbKRy9rrvyRmH" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+    </figcaption>
+  </figure>
+</div>
+</section>
+<section id="presets" class="presets-section" aria-labelledby="presets-title">
+<div class="presets-shell">
+  <div class="presets-head">
+    <div class="presets-title-col">
+      <div class="presets-eyebrow">
+        <small>STORY CARTRIDGES // TYPE / IN CLAUDE OR CODEX</small>
+        <span class="presets-badge">3 built-in presets</span>
+      </div>
+      <h2 id="presets-title">Three story presets.<br><i>Zero</i> tone drift.</h2>
+      <p class="presets-lead">Generic AI mixes stiff corporate voiceover into Indian family ads or puts slow cinema pacing on a 3-second vertical reel. Each NoGyaan preset loads a focused creative rulebook—locking dialogue language, story conflict, and camera grammar from turn one.</p>
+    </div>
+    <aside class="presets-why-card" aria-label="Why NoGyaan uses presets">
+      <small class="why-card-label">WHY PRESETS EXIST</small>
+      <ul class="why-list">
+        <li>
+          <span>01 // Language Lock</span>
+          <p>Enforces conversational Hinglish dialogue where needed or strict 100% English—never drifting mid-script.</p>
+        </li>
+        <li>
+          <span>02 // Story Guardrails</span>
+          <p>Guides <code>init_brief</code> and <code>branch_scene</code> with proven ad hooks instead of random AI clichés.</p>
+        </li>
+        <li>
+          <span>03 // Visual Grammar</span>
+          <p>Pre-tunes lighting, lens palette, and shot pacing to fit cinema, developer demos, or 9:16 feeds.</p>
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <div id="cartridges" class="preset-cards">
+    <article class="preset-card is-selected" data-preset-card="indian-d2c-story">
+      <div class="preset-card-top">
+        <small>CARTRIDGE 01</small>
+        <code>/preset-indian-d2c-story</code>
+      </div>
+      <h3>Indian D2C Story</h3>
+      <p class="preset-philosophy">“Piyush Pandey school of human truth.”</p>
+      <p class="preset-why"><strong>Why it exists:</strong> Keeps AI from sounding like translated Western copy—grounding household brands in family warmth, everyday hustle, and natural Hinglish emotion.</p>
+      <dl class="preset-specs">
+        <div><dt>Dialogue</dt><dd>Hinglish spoken · English camera</dd></div>
+        <div><dt>Lenses</dt><dd>35mm–85mm warm close-ups</dd></div>
+        <div><dt>Palette</dt><dd>Golden tungsten, terracotta &amp; brass</dd></div>
+      </dl>
+      <div class="preset-actions">
+        <button type="button" class="preset-inspect-btn" data-inspect-preset="indian-d2c-story" aria-pressed="true">Inspect rulebook</button>
+        <button type="button" class="preset-try-btn" data-preset-try="chaiwaale">Try in Claude ↑</button>
+      </div>
+    </article>
+
+    <article class="preset-card" data-preset-card="dev-product-launch">
+      <div class="preset-card-top">
+        <small>CARTRIDGE 02</small>
+        <code>/preset-dev-product-launch</code>
+      </div>
+      <h3>Dev Product Launch</h3>
+      <p class="preset-philosophy">“High-craft engineering &amp; friction relief.”</p>
+      <p class="preset-why"><strong>Why it exists:</strong> Cuts out empty SaaS buzzwords—turning 2 AM production bugs, YAML sprawl, and slow builds into relatable developer cinema.</p>
+      <dl class="preset-specs">
+        <div><dt>Dialogue</dt><dd>Strictly 100% English</dd></div>
+        <div><dt>Lenses</dt><dd>24mm desk + 50mm macro keys</dd></div>
+        <div><dt>Palette</dt><dd>Midnight rim light, emerald &amp; cyan</dd></div>
+      </dl>
+      <div class="preset-actions">
+        <button type="button" class="preset-inspect-btn" data-inspect-preset="dev-product-launch" aria-pressed="false">Inspect rulebook</button>
+        <button type="button" class="preset-try-btn" data-preset-try="pulsecode">Try in Claude ↑</button>
+      </div>
+    </article>
+
+    <article class="preset-card" data-preset-card="tiktok-ugc-hook">
+      <div class="preset-card-top">
+        <small>CARTRIDGE 03</small>
+        <code>/preset-tiktok-ugc-hook</code>
+      </div>
+      <h3>TikTok / Reels Hook</h3>
+      <p class="preset-philosophy">“0–3s pattern interrupt &amp; creator energy.”</p>
+      <p class="preset-why"><strong>Why it exists:</strong> Stops vertical feeds from losing viewers in the first two seconds by replacing slow openings with handheld hooks and rapid punch-ins.</p>
+      <dl class="preset-specs">
+        <div><dt>Dialogue</dt><dd>100% English · 9:16 vertical</dd></div>
+        <div><dt>Lenses</dt><dd>24mm selfie – 85mm reaction</dd></div>
+        <div><dt>Palette</dt><dd>Natural daylight &amp; ring-light glow</dd></div>
+      </dl>
+      <div class="preset-actions">
+        <button type="button" class="preset-inspect-btn" data-inspect-preset="tiktok-ugc-hook" aria-pressed="false">Inspect rulebook</button>
+        <button type="button" class="preset-try-btn" data-preset-try="ugc">Try in Claude ↑</button>
+      </div>
+    </article>
+  </div>
+
+  <aside class="preset-inspector" id="preset-inspector" aria-live="polite" aria-label="Selected preset rulebook">
+    <div class="inspector-head">
+      <div>
+        <small id="ins-eyebrow">ACTIVE CARTRIDGE // INDIAN-D2C-STORY</small>
+        <h3 id="ins-title">Indian D2C &amp; Cultural Emotional Storytelling</h3>
+      </div>
+      <div class="inspector-controls">
+        <button type="button" id="ins-copy-cmd" class="ins-copy-btn">Copy /preset-indian-d2c-story</button>
+        <button type="button" id="ins-launch-btn" class="ins-launch-btn">Launch in Claude chat ↑</button>
+      </div>
+    </div>
+    <div class="inspector-grid">
+      <div class="ins-col">
+        <small>NARRATIVE HEURISTICS</small>
+        <ul id="ins-heuristics"></ul>
+      </div>
+      <div class="ins-col">
+        <small>1 / 2 / 3 BRANCHING ARCHETYPES</small>
+        <ul id="ins-branches"></ul>
+      </div>
+      <div class="ins-col">
+        <small>LANGUAGE &amp; VISUAL RULES</small>
+        <dl class="ins-rules-dl">
+          <dt>Dialogue law</dt><dd id="ins-dialogue"></dd>
+          <dt>Framing &amp; light</dt><dd id="ins-visual"></dd>
+          <dt>Sample tagline</dt><dd id="ins-tagline"></dd>
+        </dl>
+      </div>
+    </div>
+  </aside>
+</div>
+</section>
+<section id="faq" class="faq-section" aria-labelledby="faq-title">
+<div class="faq-shell">
+  <div class="faq-head">
+    <div>
+      <small>ARCHITECTURE &amp; ANSWERS // AEO FACTSHEET</small>
+      <h2 id="faq-title">Quick facts &amp; <i>answers.</i></h2>
+    </div>
+    <p class="faq-lead">Key specifications, supported assistants, video model targets, and direct answers about running NoGyaan locally today.</p>
+  </div>
+
+  <div class="aeo-table-wrap">
+    <table class="aeo-spec-table">
+      <thead>
+        <tr>
+          <th scope="col">AI Client / Surface</th>
+          <th scope="col">Install Method</th>
+          <th scope="col">Server Entry Point</th>
+          <th scope="col">Target Video Engines</th>
+          <th scope="col">Status &amp; Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Claude Code</th>
+          <td><code>Install NoGyaan</code> prompt or <code>claude mcp add</code></td>
+          <td><code>npx -y nogyaan@2.1.2 serve</code></td>
+          <td>Kling 3.0 · Veo 3.1 · Runway Gen-4.5 · Seedance</td>
+          <td><strong>Live today · $0 Free</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Codex (Desktop &amp; CLI)</th>
+          <td><code>Install NoGyaan</code> prompt or <code>codex mcp add</code></td>
+          <td><code>npx -y nogyaan@2.1.2 serve</code></td>
+          <td>Kling 3.0 · Veo 3.1 · Runway Gen-4.5 · Seedance</td>
+          <td><strong>Live today · $0 Free</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Antigravity</th>
+          <td><code>Install NoGyaan</code> prompt in chat / <code>mcp_config.json</code></td>
+          <td><code>npx -y nogyaan@2.1.2 serve</code></td>
+          <td>Kling 3.0 · Veo 3.1 · Runway Gen-4.5 · Seedance</td>
+          <td><strong>Live today · $0 Free</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Claude Desktop</th>
+          <td>One-file <code>.mcpb</code> Desktop Extension or <code>npx nogyaan init</code></td>
+          <td>Packaged Node stdio bundle</td>
+          <td>Kling 3.0 · Veo 3.1 · Runway Gen-4.5 · Seedance</td>
+          <td><strong>Live today · $0 Free</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Cursor</th>
+          <td><code>npx -y nogyaan@2.1.2 init --project</code></td>
+          <td><code>~/.cursor/mcp.json</code> + <code>nogyaan.mdc</code></td>
+          <td>Kling 3.0 · Veo 3.1 · Runway Gen-4.5 · Seedance</td>
+          <td><strong>Live today · $0 Free</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="faq-grid">
+    <article class="faq-card">
+      <small>01 // OVERVIEW</small>
+      <h3>What is NoGyaan and how does it work?</h3>
+      <p>NoGyaan is an open-source Model Context Protocol (MCP) server and local Director’s Workbench that turns short <code>1</code>, <code>2</code>, <code>3</code> keystroke choices in AI chat into structured multi-shot video storyboards, locked visual asset tags (<code>@CHAR_01</code>, <code>@PROD_01</code>, <code>@BG_01</code>), and single-take AI video prompts.</p>
+    </article>
+    <article class="faq-card">
+      <small>02 // TOKEN EFFICIENCY</small>
+      <h3>How does NoGyaan save 68% output tokens?</h3>
+      <p>Instead of generating 2,000-word walls of Markdown text on every turn, NoGyaan enforces two-sentence directional prompts, physically deletes rejected <code>1/2/3</code> story options from session state after each pick, and renders full scripts cleanly inside local NoGyaan Studio.</p>
+    </article>
+    <article class="faq-card">
+      <small>03 // INSTALLATION</small>
+      <h3>How do I install NoGyaan in Claude Code, Codex, Antigravity, or Claude Desktop?</h3>
+      <p>Paste the <strong>Install NoGyaan</strong> prompt from the Local Setup section into Claude Code, Codex, or Antigravity (<code>~/.gemini/config/mcp_config.json</code> via <code>npx -y nogyaan@2.1.2 serve</code>). For Claude Desktop, download the <code>v2.1.2</code> <code>.mcpb</code> bundle from GitHub Releases and install it via <b>Settings &gt; Extensions &gt; Advanced settings &gt; Install Extension</b>.</p>
+    </article>
+    <article class="faq-card">
+      <small>04 // VIDEO OUTPUTS</small>
+      <h3>Which AI video models does NoGyaan compile prompts for?</h3>
+      <p>NoGyaan’s Deferred DP Suite compiles single-vector camera movements, locked eyelines, lighting coordinates, and <code>INGRESS → EGRESS</code> continuity handshakes formatted for <strong>Kling 3.0</strong>, <strong>Google Veo 3.1</strong>, <strong>Runway Gen-4.5</strong>, and <strong>Seedance</strong>.</p>
+    </article>
+    <article class="faq-card">
+      <small>05 // PRICING &amp; CLOUD</small>
+      <h3>Is NoGyaan free right now, and what is in the Cloud plan?</h3>
+      <p>Yes. Local NoGyaan MCP (<code>v2.1.2</code>) and the local Studio workbench are 100% free and MIT-licensed today. Hosted Cloud Studio ($49/mo), Founding Studio ($29/mo for the first 5–10 studios), and Agency Scale ($129/mo) add cloud node workspaces, unbranded client review magic links, Cloudflare R2 storage, and FCPXML exports under a strict Bring-Your-Own-Key (BYOK) model.</p>
+    </article>
+    <article class="faq-card">
+      <small>06 // CONTINUITY</small>
+      <h3>How does NoGyaan prevent character and prop drift across shots?</h3>
+      <p>NoGyaan separates story branching from cinematography, locks canonical <code>@CHAR_01</code>, <code>@PROD_01</code>, and <code>@BG_01</code> asset descriptions after Scene 4, and writes each shot’s physical <code>EGRESS</code> resting pose into the next shot’s <code>INGRESS</code> starting pose.</p>
+    </article>
+  </div>
+</div>
+</section>
+<section id="setup" class="setup-section" aria-labelledby="setup-title">
+<div class="setup-shell">
+  <div class="setup-head">
+    <div class="setup-title-col">
+      <div class="setup-eyebrow">
+        <small>LOCAL INSTALLATION // MCP WORKBENCH</small>
+        <span class="setup-badge">v2.1.2 · ZERO CLOUD LOCK-IN</span>
+      </div>
+      <h2 id="setup-title">Ready to direct<br>your own <i>ad?</i></h2>
+      <p class="setup-lead">Install NoGyaan locally in seconds. Paste the <strong>Install NoGyaan</strong> prompt into <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Antigravity</strong> — or load the <code>.mcpb</code> extension directly in <strong>Claude Desktop</strong>.</p>
+    </div>
+    <aside class="setup-callsheet" aria-label="Local setup requirements">
+      <div class="setup-callsheet-row"><span>RUNTIME</span><strong>Node.js &ge; 18 + npm (or .mcpb)</strong></div>
+      <div class="setup-callsheet-row"><span>WORKBENCH</span><strong>http://localhost:4321</strong></div>
+      <div class="setup-callsheet-row"><span>CLIENTS</span><strong>Claude Code · Codex · Antigravity · Claude Desktop</strong></div>
+    </aside>
+  </div>
+
+  <div class="setup-grid">
+    <article class="setup-card setup-card--prompt">
+      <div class="setup-card-bar">
+        <span>INSTALL NOGYAAN // AGENT CHAT</span>
+        <span class="setup-pill-lime">Prompt + Config</span>
+      </div>
+
+      <div class="setup-tabs" role="tablist" aria-label="Choose your AI assistant">
+        <button type="button" role="tab" id="tab-claude" data-setup-client="Claude Code" aria-selected="true">Claude Code</button>
+        <button type="button" role="tab" id="tab-codex" data-setup-client="Codex" aria-selected="false">Codex</button>
+        <button type="button" role="tab" id="tab-antigravity" data-setup-client="Antigravity" aria-selected="false">Antigravity</button>
+      </div>
+
+      <div class="setup-panel-meta">
+        <small id="setup-client-tag">CLAUDE CODE // USER-SCOPED MCP</small>
+        <span id="setup-client-note" class="setup-client-note">Paste in Claude Code local chat</span>
+      </div>
+
+      <pre id="prompt" class="setup-prompt-box" tabindex="0"></pre>
+
+      <div class="setup-actions">
+        <button type="button" id="copy" class="setup-copy-btn">Copy Install NoGyaan prompt</button>
+        <a class="setup-guide" href="https://github.com/Gauhar-1/nogyaan#install-nogyaan" target="_blank" rel="noopener noreferrer">Full Install NoGyaan guide ↗</a>
+      </div>
+
+      <div class="setup-cli-strip">
+        <div class="setup-cli-head">
+          <small id="setup-cli-label">TERMINAL ALTERNATIVE</small>
+          <div class="setup-cli-controls">
+            <div class="setup-os-tabs" role="group" aria-label="Operating system">
+              <button type="button" data-setup-os="unix" aria-pressed="true">macOS / Linux</button>
+              <button type="button" data-setup-os="win" aria-pressed="false">Windows</button>
+            </div>
+            <button type="button" id="copy-cli" class="setup-mini-copy">Copy snippet</button>
+          </div>
+        </div>
+        <pre id="setup-cli" class="setup-cli-code"></pre>
+      </div>
+
+      <p class="setup-tip" id="setup-tip"></p>
+    </article>
+
+    <aside class="setup-card setup-card--mcpb" aria-labelledby="mcpb-title">
+      <div class="setup-card-bar setup-card-bar--dark">
+        <span>CLAUDE DESKTOP // .MCPB BUNDLE</span>
+        <span class="setup-pill-lime">No terminal needed</span>
+      </div>
+
+      <div class="setup-mcpb-head">
+        <h3 id="mcpb-title">Desktop setup via <i>.mcpb</i></h3>
+        <p>Using Claude Desktop? Install the packaged NoGyaan extension bundle in three clicks — zero config JSON edits required.</p>
+      </div>
+
+      <ol class="mcpb-steps">
+        <li>
+          <span class="mcpb-step-num">01</span>
+          <div>
+            <strong>Download the <code>.mcpb</code> bundle</strong>
+            <small>Download the <code>v2.1.2</code> <code>.mcpb</code> extension bundle from <a href="https://github.com/Gauhar-1/nogyaan/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.</small>
+          </div>
+        </li>
+        <li>
+          <span class="mcpb-step-num">02</span>
+          <div>
+            <strong>Install Extension in Claude Desktop</strong>
+            <small>Open <b>Settings &gt; Extensions</b> (or <b>Settings &gt; Desktop app &gt; Manage</b>), choose <b>Advanced settings &gt; Install Extension</b>, and select the bundle.</small>
+          </div>
+        </li>
+        <li>
+          <span class="mcpb-step-num">03</span>
+          <div>
+            <strong>Open a new chat &amp; direct</strong>
+            <small>Start a fresh conversation and say <code>Start a NoGyaan brief.</code> to initialize your storyboard.</small>
+          </div>
+        </li>
+      </ol>
+
+      <div class="mcpb-actions">
+        <a class="mcpb-download-btn" href="https://github.com/Gauhar-1/nogyaan/releases" target="_blank" rel="noopener noreferrer">Download .mcpb bundle ↗</a>
+        <button type="button" id="copy-mcpb-starter" class="mcpb-starter-btn">Copy starter prompt</button>
+      </div>
+
+      <p class="mcpb-footnote">Using Cursor or prefer terminal auto-setup for Claude Desktop? Run <code>npx -y nogyaan@2.1.2 init</code>.</p>
+    </aside>
+  </div>
+
+  <aside id="cloud-market" class="cloud-market-band" aria-labelledby="cloud-market-title">
+    <div class="cloud-market-copy">
+      <div class="cloud-market-eyebrow">
+        <small>ONLY FREE LOCAL NOGYAAN LIVE TODAY // CLOUD IN DEVELOPMENT</small>
+        <span class="setup-pill-lime" data-founding-left>First 10 founding spots open</span>
+      </div>
+      <h3 id="cloud-market-title">Want Cloud Studio, client links &amp; R2 storage when it launches?</h3>
+      <p>Local <strong>nogyaan v2.1.2</strong> is 100% free right now. Hosted team workspaces, frame-accurate client review links, and FCPXML exports are coming next — join the <strong>Cloud Wishlist</strong> or connect directly for the <strong>Founding Studio ($29/mo)</strong> tier.</p>
+    </div>
+
+    <div class="cloud-market-actions">
+      <form id="home-waitlist-form" class="home-waitlist-form" data-waitlist-form="waitlist" novalidate>
+        <input type="hidden" name="kind" value="waitlist">
+        <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="home-wl-row">
+          <input type="email" name="email" required aria-label="Email for Cloud Wishlist" placeholder="Enter your email for Cloud Wishlist...">
+          <select name="plan_interest" aria-label="Cloud plan interest">
+            <option value="studio">Studio ($49/mo)</option>
+            <option value="agency">Agency ($129/mo)</option>
+            <option value="sandbox">Free Sandbox</option>
+          </select>
+          <button type="submit" class="home-wl-submit">Join Cloud Wishlist</button>
+        </div>
+        <div class="form-status" data-form-status hidden aria-live="polite"></div>
+      </form>
+      <div class="cloud-market-links">
+        <a class="cloud-founding-link" href="pricing.html?mode=founding#cloud-access">Connect for Founding Tier ($29/mo · ₹2,500) →</a>
+        <a class="cloud-plan-link" href="pricing.html">View full pricing &amp; comparison</a>
+      </div>
+    </div>
+  </aside>
+</div>
+</section></main>
+<footer class="site-footer" aria-label="Production end slate and navigation">
+  <div class="clap-stripe" aria-hidden="true"></div>
+  <div class="slate-bar">
+    <div class="slate-meta"><span>ROLL: 01</span><span>TAKE: SINGLE</span><span>CONTINUITY: LOCKED</span><span>MCP: READY</span></div>
+    <a class="slate-top" href="#top">Cut &amp; jump to top ↑</a>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-lead">
+      <a class="brand" href="#top">nogyaan<span>.</span></a>
+      <p class="footer-tagline">“AI wants to give you gyaan. Real directors just want the shot.”</p>
+      <p class="footer-desc">Local MCP server and Director’s Workbench for turning short chat choices into single-take video prompts.</p>
+    </div>
+    <div class="footer-col">
+      <small>STORYBOARD</small>
+      <a href="#top">Cover study</a>
+      <a href="#board">Storyboard pick desk</a>
+      <a href="#direct-study">Direct a campaign</a>
+      <a href="#studio">NoGyaan Studio</a>
+    </div>
+    <div class="footer-col">
+      <small>PRODUCTION</small>
+      <a href="#efficiency">68% token savings</a>
+      <a href="#presets">Story presets</a>
+      <a href="#faq">Quick facts &amp; FAQ</a>
+      <a href="#film">Launch film</a>
+      <a href="pricing.html">Pricing &amp; roadmap</a>
+      <a href="#setup">Local setup</a>
+    </div>
+    <div class="footer-col">
+      <small>OPEN SOURCE</small>
+      <a href="https://github.com/Gauhar-1/nogyaan">GitHub repository</a>
+      <a href="https://github.com/Gauhar-1/nogyaan/releases">Desktop bundle (.mcpb)</a>
+      <a href="https://github.com/Gauhar-1/nogyaan#install-nogyaan">Installation docs</a>
+      <a href="https://www.npmjs.com/package/nogyaan">npm nogyaan</a>
+    </div>
+  </div>
+  <div class="footer-credits">
+    <small>USENOGYAAN.COM · MIT LICENSE</small>
+    <small>KLING 3.0 · VEO 3.1 · RUNWAY GEN-4.5 · SEEDANCE</small>
+    <small>END OF REEL // SCENE 04 OUT</small>
+  </div>
+</footer></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

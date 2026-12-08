@@ -1,0 +1,31 @@
+# NoGyaan
+
+> An open-source MCP server and local Director's Workbench for planning multi-shot AI video ads. Pick directions with single keystrokes (`1`, `2`, `3`, `R`, `N`, `S`), prune rejected story options cleanly (-68% output tokens), lock Cast & Set continuity (`@CHAR_01`, `@PROD_01`, `@BG_01`), and compile single-take prompts for **Kling 3.0**, **Veo 3.1**, **Runway Gen-4.5**, and **Seedance**.
+
+## Current Release Status
+- **Live Today (`$0` Forever Free, MIT License)**: Local `nogyaan` MCP (`v2.1.2`) + local Director's Workbench (`http://localhost:4321`) across **Claude Code**, **Codex**, **Antigravity**, **Claude Desktop (`.mcpb`)**, and **Cursor**.
+- **In Development (Cloud Wishlist Open)**: Hosted Cloud Studio node canvas, frame-accurate GBFV client approval links, Cloudflare R2 media vault, and 1-click FCPXML NLE exports (`Founding Studio $29/mo | ₹2,500/mo`, `Studio $49/mo | ₹3,999/mo`, `Agency Scale $129/mo | ₹9,999/mo`). Strict Bring-Your-Own-Key (BYOK) for `fal.ai` with 0% credit markup.
+
+## Key Pages
+- [Home & Interactive Demo](https://usenogyaan.com/): Hero storyboard overview, Starting Line interactive pick desk, simulated Claude direction room, NoGyaan Studio treatment preview, 68% token-savings breakdown, Launch Film walkthrough, story presets, AEO quick facts & FAQ, Local Setup, and Cloud Wishlist.
+- [Pricing & Commercial Roadmap](https://usenogyaan.com/pricing): Full comparison matrix (`Free Sandbox` vs `Studio / Founding` vs `Agency Scale`), Global USD / India INR currency toggle, Cloud Wishlist signup, Founding Studio (`$29/mo`) direct connect, and BYOK FAQ.
+
+## Install NoGyaan (`v2.1.2`)
+- **Claude Code**: Prompt `Install nogyaan@2.1.2 from npm as a user-scoped local MCP server named nogyaan. Use nogyaan serve as the server entry point.` or run `claude mcp add --transport stdio --scope user nogyaan -- npx -y nogyaan@2.1.2 serve`.
+- **Codex Desktop or CLI**: Run `codex mcp add nogyaan -- npx -y nogyaan@2.1.2 serve` or paste the Install NoGyaan prompt into local Codex chat.
+- **Antigravity**: Use the **Install NoGyaan** prompt in Antigravity chat or add `nogyaan` (`npx -y nogyaan@2.1.2 serve`) to `~/.gemini/config/mcp_config.json` and check `Additional Options (...) > MCP Servers`.
+- **Claude Desktop (`.mcpb` bundle)**: Download the `v2.1.2` `.mcpb` extension from GitHub Releases, then open **Settings > Extensions > Advanced settings > Install Extension** and select the bundle. Say `"Start a NoGyaan brief."` in a new chat.
+- **Cursor / Auto-Setup CLI**: Run `npx -y nogyaan@2.1.2 init` (or `npx -y nogyaan@2.1.2 init --project`).
+
+## Story Presets
+- `/preset-indian-d2c-story`: Emotional human-truth Indian advertising with Hinglish dialogue and English camera physics.
+- `/preset-dev-product-launch`: High-craft English SaaS/developer product launch storytelling.
+- `/preset-tiktok-ugc-hook`: High-velocity 9:16 vertical retention storytelling.
+
+## Source & Author Links
+- [GitHub Repository](https://github.com/Gauhar-1/nogyaan)
+- [GitHub Releases (.mcpb Desktop Extension)](https://github.com/Gauhar-1/nogyaan/releases)
+- [npm Package (`nogyaan`)](https://www.npmjs.com/package/nogyaan)
+- [Author (`MD Gohar Khan`)](https://gauhar.vercel.app)
+- [Launch Film on YouTube](https://youtu.be/bKOo3xw61Eg)
+

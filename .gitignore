@@ -11,6 +11,7 @@ dist/
 .nogyaan/
 .nogyaan-*/
 nogyaan-state.json
+website/.data/
 .noslop/
 .noslop-*/
 .ad-director/

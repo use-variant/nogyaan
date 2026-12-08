@@ -1,0 +1,220 @@
+/* Launch Film Screening Desk (#film) — Paper Mat, Lime Highlights & Ink Slate */
+#film.film-showcase {
+  background: #e6e3d8;
+  color: #16201a;
+  border-top: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 96px) 6vw;
+  display: block;
+}
+
+.film-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 64px);
+}
+
+.film-editorial {
+  min-width: 0;
+}
+
+.film-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.film-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.film-badge {
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #545344;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#film-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.4vw, 82px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#film-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#film-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.17em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.film-lead {
+  margin: 0 0 22px;
+  font-size: clamp(16px, 1.18vw, 18px);
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 50ch;
+}
+
+.film-chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.film-chapters li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 14px;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 2px 3px 0 #d5d0bf;
+}
+
+.film-chapters span {
+  font: 700 12.5px/1.2 Consolas, monospace;
+  padding: 4px 7px;
+  background: #232c23;
+  color: #c0ed78;
+  flex-shrink: 0;
+}
+
+.film-chapters strong {
+  display: block;
+  font: italic 400 19px/1.2 Georgia, serif;
+  color: #16201a;
+}
+
+.film-chapters small {
+  display: block;
+  margin-top: 2px;
+  font: 13.5px/1.4 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+  color: #4b4e41;
+}
+
+/* Stacked Paper Screening Frame */
+.film-slate-frame {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: clamp(12px, 1.5vw, 20px);
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.film-slate-frame::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 8%;
+  width: 82px;
+  height: 22px;
+  background: #d7caa9d1;
+  transform: rotate(3deg);
+  clip-path: polygon(2% 0, 100% 3%, 97% 100%, 0 95%);
+}
+
+.film-slate-top,
+.film-slate-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535343;
+}
+
+.film-slate-top {
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #8b8976;
+  margin-bottom: 12px;
+}
+
+.film-monitor {
+  background: #16201a;
+  border: 1px solid #232c23;
+  overflow: hidden;
+}
+
+.film-monitor video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: none;
+  background: #16201a;
+  object-fit: cover;
+}
+
+.film-slate-foot {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px dashed #8b8976;
+}
+
+.film-slate-foot a {
+  color: #16201a;
+  background: #c0ed78;
+  border: 1px solid #405820;
+  padding: 5px 10px;
+  text-decoration: none;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+.film-slate-foot a:hover {
+  background: #232c23;
+  border-color: #232c23;
+  color: #fbf6e9;
+}
+
+@media (max-width: 960px) {
+  .film-shell {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 560px) {
+  .film-chapters li {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .film-slate-frame {
+    padding: 12px;
+  }
+}
+

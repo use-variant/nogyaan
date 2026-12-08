@@ -1,0 +1,494 @@
+/* Dedicated Story Presets Section (#presets) — Editorial Cartridge Rack & Rulebook */
+#presets.presets-section {
+  background: #ffffff;
+  color: #16201a;
+  border-top: 1px solid #b5af9b;
+  border-bottom: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 96px) 6vw;
+}
+
+#presets :where(button) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+}
+
+#presets :where(p) {
+  margin: 0;
+  max-width: none;
+}
+
+.presets-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* Masthead + Why Presets Exist Call Sheet */
+.presets-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.95fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 28px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 28px;
+}
+
+.presets-title-col {
+  min-width: 0;
+}
+
+.presets-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.presets-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.presets-badge {
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #545344;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#presets-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.6vw, 86px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#presets-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#presets-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.17em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.presets-lead {
+  font-size: clamp(16px, 1.2vw, 18.5px);
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 56ch;
+}
+
+/* Right Call Sheet: Why Presets Exist */
+.presets-why-card {
+  position: relative;
+  min-width: 0;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 20px 22px;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.presets-why-card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 10%;
+  width: 78px;
+  height: 20px;
+  background: #d7caa9d1;
+  transform: rotate(3deg);
+  clip-path: polygon(2% 0, 100% 3%, 97% 100%, 0 95%);
+}
+
+.why-card-label {
+  display: block;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #405820;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #8b8976;
+}
+
+.why-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.why-list li span {
+  display: block;
+  font: 700 12px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #16201a;
+  margin-bottom: 2px;
+}
+
+.why-list li p {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #36392e;
+}
+
+.why-list code {
+  font: 700 12px/1.2 Consolas, monospace;
+  padding: 1px 5px;
+  background: #eff4df;
+  border: 1px solid #b6c78c;
+  color: #2c4014;
+}
+
+/* Three Cartridge Cards */
+.preset-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.preset-card {
+  position: relative;
+  background: #f7f4e9;
+  border: 1px solid #978f7b;
+  padding: 20px;
+  box-shadow: 2px 3px 0 #d5d0bf;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.preset-card:hover {
+  transform: translateY(-2px);
+  border-color: #232c23;
+}
+
+.preset-card.is-selected {
+  background: #fbf6e9;
+  border-color: #232c23;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #232c23;
+}
+
+.preset-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #8b8976;
+}
+
+.preset-card-top small {
+  font: 700 11px/1.2 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #535343;
+}
+
+.preset-card-top code {
+  font: 700 11.5px/1.25 Consolas, monospace;
+  background: #232c23;
+  color: #c0ed78;
+  padding: 4px 8px;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+}
+
+.preset-card h3 {
+  margin: 2px 0 0;
+  font: 650 clamp(22px, 1.9vw, 28px)/1.12 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.04em;
+  color: #16201a;
+}
+
+.preset-card.is-selected h3 {
+  display: inline-block;
+  width: fit-content;
+  background: linear-gradient(176deg, transparent 58%, #c0ed78 59% 89%, transparent 90%);
+}
+
+.preset-philosophy {
+  font: italic 16.5px/1.35 Georgia, serif;
+  color: #405820;
+}
+
+.preset-why {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2b2f28;
+}
+
+.preset-specs {
+  margin: 4px 0 0;
+  padding: 10px 0;
+  border-top: 1px solid #d5cfc0;
+  border-bottom: 1px solid #d5cfc0;
+  display: grid;
+  gap: 7px;
+  flex: 1;
+}
+
+.preset-specs div {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+.preset-specs dt {
+  font: 700 11px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5c5a4b;
+}
+
+.preset-specs dd {
+  margin: 0;
+  color: #16201a;
+  font-weight: 600;
+}
+
+.preset-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.preset-inspect-btn {
+  padding: 8px 12px !important;
+  background: #fffcf3 !important;
+  color: #232c23 !important;
+  border: 1px solid #545344 !important;
+  font: 600 13px/1.2 "Segoe UI", Arial, sans-serif !important;
+  box-shadow: 1px 2px 0 #aba491;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.preset-inspect-btn[aria-pressed="true"],
+.preset-inspect-btn:hover {
+  background: #c0ed78 !important;
+  border-color: #232c23 !important;
+  color: #16201a !important;
+}
+
+.preset-try-btn {
+  padding: 8px 13px !important;
+  background: #232c23 !important;
+  color: #ffffff !important;
+  border: 1px solid #232c23 !important;
+  font: 600 13px/1.2 "Segoe UI", Arial, sans-serif !important;
+  box-shadow: 2px 2px 0 #aba491;
+}
+
+.preset-try-btn:hover {
+  background: #405820 !important;
+  border-color: #405820 !important;
+}
+
+/* Interactive Cartridge Spec Inspector */
+.preset-inspector {
+  margin-top: 24px;
+  background: #ece8dc;
+  background-image: radial-gradient(rgba(93, 91, 78, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid #807d6a;
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: 3px 4px 0 #d5d0be;
+}
+
+.inspector-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding-bottom: 16px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 18px;
+}
+
+.inspector-head small {
+  display: block;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #405820;
+  margin-bottom: 4px;
+}
+
+.inspector-head h3 {
+  margin: 0;
+  font: italic 400 clamp(22px, 2.2vw, 32px)/1.12 Georgia, serif;
+  color: #16201a;
+}
+
+.inspector-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ins-copy-btn {
+  padding: 8px 13px !important;
+  background: #fffcf3 !important;
+  color: #16201a !important;
+  border: 1px solid #545344 !important;
+  font: 600 12.5px/1.2 Consolas, monospace !important;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+.ins-copy-btn:hover {
+  background: #c0ed78 !important;
+}
+
+.ins-launch-btn {
+  padding: 8px 14px !important;
+  background: #232c23 !important;
+  color: #ffffff !important;
+  border: 1px solid #232c23 !important;
+  font: 600 13px/1.2 "Segoe UI", Arial, sans-serif !important;
+  box-shadow: 2px 2px 0 #aba491;
+}
+
+.ins-launch-btn:hover {
+  background: #405820 !important;
+  border-color: #405820 !important;
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ins-col {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 15px 16px;
+  min-width: 0;
+}
+
+.ins-col > small {
+  display: block;
+  font: 700 11px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #535343;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed #8b8976;
+}
+
+.ins-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #24251e;
+}
+
+.ins-col li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.ins-col li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: #405820;
+}
+
+.ins-rules-dl {
+  margin: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.ins-rules-dl dt {
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  color: #535343;
+}
+
+.ins-rules-dl dd {
+  margin: 2px 0 0;
+  color: #16201a;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .presets-head,
+  .inspector-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .preset-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .preset-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .presets-why-card,
+  .preset-card,
+  .preset-inspector {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .preset-specs div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .inspector-controls {
+    width: 100%;
+  }
+
+  .ins-copy-btn,
+  .ins-launch-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+

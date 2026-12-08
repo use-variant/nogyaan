@@ -1,0 +1,1049 @@
+/* Global safety, Setup polish & Creative Director-Slate Footer */
+html,
+body {
+  overflow-x: clip;
+}
+
+main > section > *,
+.studio-intro > *,
+.treatment-head > *,
+.film-shell > * {
+  min-width: 0;
+}
+
+/* Setup Section (#setup) — Dotted Drafting Mat, Paper Prompt Console & .mcpb Slate */
+#setup.setup-section {
+  background-color: #ece8dc;
+  background-image: radial-gradient(rgba(93, 91, 78, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #16201a;
+  border-top: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 96px) 6vw;
+}
+
+#setup :where(button) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+}
+
+#setup :where(p, pre) {
+  margin: 0;
+  max-width: none;
+}
+
+.setup-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.setup-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.95fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 26px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 28px;
+}
+
+.setup-title-col {
+  min-width: 0;
+}
+
+.setup-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.setup-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.setup-badge,
+.setup-pill-lime {
+  display: inline-block;
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #405820;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#setup-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.6vw, 86px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#setup-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#setup-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.17em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.setup-lead {
+  font-size: clamp(16px, 1.18vw, 18px);
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 56ch;
+}
+
+.setup-lead code {
+  font: 600 0.9em/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  color: #16201a;
+  padding: 1px 6px;
+}
+
+/* Masthead Call-Sheet Summary */
+.setup-callsheet {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 14px 18px;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593;
+  display: grid;
+  gap: 10px;
+}
+
+.setup-callsheet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #b5af9b;
+}
+
+.setup-callsheet-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.setup-callsheet-row span {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.setup-callsheet-row strong {
+  font: 600 13.5px/1.35 "Segoe UI", Arial, sans-serif;
+  color: #16201a;
+  text-align: right;
+}
+
+/* Two-Column Setup Grid */
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: clamp(20px, 3vw, 34px);
+  align-items: stretch;
+}
+
+.setup-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.2vw, 28px);
+}
+
+.setup-card--prompt {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.setup-card--mcpb {
+  background: #16201a;
+  color: #fbf6e9;
+  border: 1px solid #2b3830;
+  box-shadow: 4px 5px 0 #b5af9b, 8px 10px 0 #d5d0bf;
+}
+
+.setup-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed #8b8976;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #535343;
+}
+
+.setup-card-bar--dark {
+  border-bottom-color: #39483e;
+  color: #c7cec1;
+}
+
+.setup-card-bar--dark .setup-pill-lime {
+  box-shadow: 1px 2px 0 #0c120e;
+}
+
+/* Client Switcher Tabs */
+#setup .setup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#setup .setup-tabs button {
+  padding: 9px 15px;
+  font: 700 13.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.04em;
+  background: #fffcf3;
+  color: #2b2f28;
+  border: 1px solid #7d7968;
+  box-shadow: 2px 2px 0 #d5d0bf;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+#setup .setup-tabs button:hover {
+  background: #eff4df;
+  color: #16201a;
+}
+
+#setup .setup-tabs button[aria-selected="true"] {
+  background: #16201a;
+  color: #c0ed78;
+  border-color: #16201a;
+  box-shadow: 2px 3px 0 #9aea59;
+  transform: translateY(-1px);
+}
+
+.setup-panel-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 8px;
+}
+
+.setup-panel-meta small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.09em;
+  color: #405820;
+}
+
+#setup .setup-client-note {
+  font: 600 13px/1.4 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+  color: #535343;
+}
+
+#setup .setup-prompt-box {
+  background: #fffcf3;
+  color: #16201a;
+  border: 1px solid #8b8976;
+  border-left: 4px solid #9aea59;
+  padding: 15px 17px;
+  font: 14px/1.58 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-shadow: inset 0 1px 0 #eee8d9;
+}
+
+#setup .setup-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 14px 0 16px;
+}
+
+#setup .setup-copy-btn {
+  background: #16201a;
+  color: #fbf6e9;
+  border: 1px solid #16201a;
+  padding: 11px 18px;
+  font: 700 14.5px/1.25 "Segoe UI", Arial, sans-serif;
+  box-shadow: 2px 3px 0 #aba491;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+#setup .setup-copy-btn:hover {
+  background: #405820;
+  border-color: #405820;
+  color: #ffffff;
+}
+
+#setup .setup-copy-btn.is-copied {
+  background: #c0ed78;
+  border-color: #405820;
+  color: #16201a;
+}
+
+.setup-guide {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #405820;
+  text-underline-offset: 4px;
+}
+
+.setup-guide:hover {
+  color: #16201a;
+}
+
+/* Compact CLI / mcp_config.json Reference Strip */
+.setup-cli-strip {
+  background: #16201a;
+  color: #fbf6e9;
+  border: 1px solid #2b3830;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.setup-cli-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.setup-cli-head small {
+  font: 700 11px/1.3 Consolas, monospace;
+  letter-spacing: 0.09em;
+  color: #c0ed78;
+}
+
+.setup-cli-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.setup-os-tabs {
+  display: inline-flex;
+  border: 1px solid #3f4f44;
+}
+
+#setup .setup-os-tabs button {
+  font: 600 11px/1.2 Consolas, monospace;
+  padding: 4px 8px;
+  background: transparent;
+  color: #c9d0c2;
+  cursor: pointer;
+}
+
+#setup .setup-os-tabs button[aria-pressed="true"] {
+  background: #2c3b31;
+  color: #c0ed78;
+}
+
+#setup .setup-mini-copy {
+  font: 700 11.5px/1.2 Consolas, monospace;
+  padding: 4px 9px;
+  background: #232c23;
+  color: #fbf6e9;
+  border: 1px solid #5c6d61;
+  cursor: pointer;
+}
+
+#setup .setup-mini-copy:hover,
+#setup .setup-mini-copy.is-copied {
+  background: #c0ed78;
+  border-color: #c0ed78;
+  color: #16201a;
+}
+
+#setup .setup-cli-code {
+  background: transparent;
+  padding: 0;
+  color: #ece8dc;
+  font: 12.5px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.setup-tip {
+  margin-top: auto;
+  font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #2b2f28;
+}
+
+.setup-tip code {
+  font: 600 12.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: #eff4df;
+  border: 1px solid #b6c78c;
+  color: #2c4014;
+  padding: 2px 6px;
+}
+
+/* Claude Desktop .mcpb Extension Card */
+.setup-mcpb-head h3 {
+  margin: 0 0 8px;
+  font: 650 clamp(26px, 2.5vw, 34px)/1.05 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.05em;
+  color: #fbf6e9;
+}
+
+.setup-mcpb-head h3 i {
+  font: italic 400 1.04em/1 Georgia, serif;
+  color: #c0ed78;
+  letter-spacing: -0.03em;
+}
+
+.setup-mcpb-head p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #d0d5c8;
+  margin-bottom: 16px;
+}
+
+.mcpb-steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.mcpb-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 13px;
+  background: #1f2b23;
+  border: 1px solid #35453b;
+}
+
+.mcpb-step-num {
+  font: 700 12px/1.2 Consolas, monospace;
+  padding: 4px 7px;
+  background: #c0ed78;
+  color: #16201a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.mcpb-steps strong {
+  display: block;
+  font: 650 15.5px/1.3 "Segoe UI", Arial, sans-serif;
+  color: #fbf6e9;
+  margin-bottom: 3px;
+}
+
+.mcpb-steps strong code {
+  font: 700 13.5px/1.2 Consolas, monospace;
+  color: #c0ed78;
+}
+
+.mcpb-steps small {
+  display: block;
+  font: 13.5px/1.48 "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0;
+  color: #c9d0c2;
+}
+
+.mcpb-steps b {
+  color: #fbf6e9;
+  font-weight: 650;
+}
+
+.mcpb-steps a {
+  color: #c0ed78;
+  text-underline-offset: 3px;
+}
+
+.mcpb-steps a:hover {
+  color: #ffffff;
+}
+
+.mcpb-steps small code,
+.mcpb-footnote code {
+  font: 600 12.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: #101713;
+  border: 1px solid #39483e;
+  color: #c0ed78;
+  padding: 1px 6px;
+}
+
+.mcpb-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.mcpb-download-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #c0ed78;
+  padding: 10px 16px;
+  font: 700 14px/1.25 "Segoe UI", Arial, sans-serif;
+  box-shadow: 2px 3px 0 #0a0f0c;
+}
+
+.mcpb-download-btn:hover {
+  background: #9aea59;
+  border-color: #9aea59;
+}
+
+#setup .mcpb-starter-btn {
+  background: #232c23;
+  color: #fbf6e9;
+  border: 1px solid #5c6d61;
+  padding: 10px 14px;
+  font: 700 13px/1.25 Consolas, monospace;
+  cursor: pointer;
+}
+
+#setup .mcpb-starter-btn:hover,
+#setup .mcpb-starter-btn.is-copied {
+  background: #fbf6e9;
+  border-color: #fbf6e9;
+  color: #16201a;
+}
+
+.mcpb-footnote {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed #35453b;
+  font: 13px/1.5 "Segoe UI", Arial, sans-serif;
+  color: #b4bdb0;
+}
+
+/* Inline Cloud Wishlist & Founding Tier Strip below Local Setup */
+.cloud-market-band {
+  margin-top: clamp(22px, 3vw, 34px);
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  border-left: 5px solid #9aea59;
+  padding: clamp(18px, 2.2vw, 26px);
+  box-shadow: 3px 4px 0 #d5d0bf;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px 28px;
+  align-items: center;
+}
+
+.cloud-market-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.cloud-market-eyebrow small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #405820;
+}
+
+.cloud-market-copy h3 {
+  margin: 0 0 6px;
+  font: 650 clamp(22px, 2.2vw, 29px)/1.12 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.04em;
+  color: #16201a;
+}
+
+.cloud-market-copy p {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #2b2f28;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-wl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-wl-row input,
+.home-wl-row select {
+  min-width: 0;
+  background: #fffcf3;
+  color: #16201a;
+  border: 1px solid #7d7968;
+  padding: 10px 12px;
+  font: 14px/1.3 "Segoe UI", Arial, sans-serif;
+}
+
+.home-wl-row input {
+  flex: 1 1 210px;
+}
+
+.home-wl-row select {
+  flex: 0 1 155px;
+}
+
+#setup .home-wl-submit {
+  background: #16201a;
+  color: #c0ed78;
+  border: 1px solid #16201a;
+  padding: 10px 16px;
+  font: 700 14px/1.25 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 #aba491;
+}
+
+#setup .home-wl-submit:hover:not(:disabled) {
+  background: #405820;
+  border-color: #405820;
+  color: #ffffff;
+}
+
+.cloud-market-band .form-status {
+  margin-top: 10px;
+  padding: 9px 12px;
+  font: 13.5px/1.45 "Segoe UI", Arial, sans-serif;
+  border: 1px solid #8b8976;
+  background: #fffcf3;
+  color: #16201a;
+}
+
+.cloud-market-band .form-status[data-state="success"] {
+  background: #eff7dc;
+  border-color: #405820;
+  color: #1f331d;
+}
+
+.cloud-market-band .form-status[data-state="error"] {
+  background: #fff1ed;
+  border-color: #b54522;
+  color: #6b220c;
+}
+
+.cloud-market-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.cloud-founding-link {
+  display: inline-block;
+  text-decoration: none;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #405820;
+  padding: 7px 12px;
+  font: 700 13px/1.25 Consolas, monospace;
+  box-shadow: 2px 2px 0 #aba491;
+}
+
+.cloud-founding-link:hover {
+  background: #9aea59;
+}
+
+.cloud-plan-link {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #405820;
+  text-underline-offset: 4px;
+}
+
+/* AEO Quick Facts & Direct Q&A Section (#faq) */
+#faq.faq-section {
+  background: #f6f3ea;
+  color: #16201a;
+  border-top: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 90px) 6vw;
+}
+
+#faq :where(p) {
+  margin: 0;
+  max-width: none;
+}
+
+.faq-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.faq-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.9fr);
+  align-items: end;
+  gap: 20px 44px;
+  padding-bottom: 22px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 24px;
+}
+
+.faq-head small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+#faq-title {
+  margin: 10px 0 0;
+  max-width: none;
+  font: 650 clamp(36px, 4.8vw, 68px)/0.96 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.065em;
+  color: #16201a;
+}
+
+#faq-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.06em/1 Georgia, serif;
+  isolation: isolate;
+}
+
+#faq-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.16em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.faq-lead {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #2b2f28;
+}
+
+.aeo-table-wrap {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 3px 4px 0 #d5d0bf;
+  overflow-x: auto;
+  margin-bottom: 26px;
+}
+
+.aeo-spec-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.aeo-spec-table thead th {
+  background: #16201a;
+  color: #c0ed78;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 13px 15px;
+  border-right: 1px solid #2e3b33;
+}
+
+.aeo-spec-table thead th:last-child {
+  border-right: 0;
+}
+
+.aeo-spec-table tbody th,
+.aeo-spec-table tbody td {
+  padding: 12px 15px;
+  border-top: 1px solid #d5d0bf;
+  border-right: 1px solid #e2ddce;
+  vertical-align: top;
+}
+
+.aeo-spec-table tbody td:last-child {
+  border-right: 0;
+}
+
+.aeo-spec-table tbody tr:nth-child(even) {
+  background: #f3efe4;
+}
+
+.aeo-spec-table tbody th {
+  font-weight: 700;
+  color: #16201a;
+}
+
+.aeo-spec-table code {
+  font: 600 12.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: #eff4df;
+  border: 1px solid #b6c78c;
+  color: #2c4014;
+  padding: 1px 6px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faq-card {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 18px;
+  box-shadow: 2px 3px 0 #d5d0bf;
+}
+
+.faq-card small {
+  display: block;
+  font: 700 11px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #405820;
+  margin-bottom: 6px;
+}
+
+.faq-card h3 {
+  margin: 0 0 8px;
+  font: 650 18.5px/1.22 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.03em;
+  color: #16201a;
+}
+
+.faq-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #2b2f28;
+}
+
+.faq-card code {
+  font: 600 12.5px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: #eff4df;
+  border: 1px solid #b6c78c;
+  color: #2c4014;
+  padding: 1px 5px;
+}
+
+@media (max-width: 1040px) {
+  .setup-head,
+  .setup-grid,
+  .cloud-market-band,
+  .faq-head {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .setup-callsheet-row strong {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .setup-card {
+    padding: 16px;
+  }
+
+  #setup .setup-tabs button {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .mcpb-steps li {
+    padding: 10px 11px;
+  }
+}
+
+/* Creative Film-Slate Footer */
+footer.site-footer {
+  display: block;
+  padding: 0;
+  border-top: 1px solid #39483e;
+  border-bottom: 0;
+  background: #16201a;
+  color: #fbf6e9;
+}
+
+.clap-stripe {
+  height: 7px;
+  background: repeating-linear-gradient(
+    -55deg,
+    #9aea59 0 14px,
+    #16201a 14px 28px,
+    #fbf6e9 28px 34px,
+    #16201a 34px 48px
+  );
+  opacity: 0.94;
+}
+
+.slate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 6vw;
+  border-bottom: 1px solid #2c3830;
+  font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.08em;
+}
+
+.slate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #d0d5c8;
+}
+
+.slate-top {
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid #5c6d61;
+  color: #fbf6e9;
+  border-radius: 2px;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.slate-top:hover {
+  background: #c0ed78;
+  color: #16201a;
+  border-color: #c0ed78;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 54px);
+  padding: clamp(36px, 5vw, 64px) 6vw;
+}
+
+.footer-lead .brand {
+  display: inline-block;
+  text-decoration: none;
+  font-size: clamp(32px, 3.6vw, 46px);
+  margin-bottom: 14px;
+}
+
+.footer-lead .brand span {
+  color: #9aea59;
+}
+
+.footer-tagline {
+  margin: 0 0 10px;
+  font: italic 20px/1.35 Georgia, serif;
+  color: #c0ed78;
+  max-width: 30ch;
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #d0d5c8;
+  max-width: 38ch;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-col small {
+  color: #c0ed78;
+  margin-bottom: 4px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: #ece8dc;
+  font-size: 15px;
+  transition: color 0.15s ease;
+}
+
+.footer-col a:hover {
+  color: #c0ed78;
+}
+
+.footer-credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  padding: 18px 6vw 26px;
+  border-top: 1px solid #2c3830;
+  color: #98a296;
+}
+
+/* Global Cross-Device Responsive Refinements */
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .slate-bar {
+    padding: 12px 6vw;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  nav a[href$="#film"] {
+    display: none;
+  }
+}

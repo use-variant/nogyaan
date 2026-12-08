@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://usenogyaan.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://usenogyaan.com/stills/nogyaan-social-preview.jpg</image:loc>
+      <image:title>NoGyaan — An Ad Director's Storyboard Studio</image:title>
+      <image:caption>Film director mascot pointing from candidate storyboard frames to the selected treatment alongside Claude and Codex mascots</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://usenogyaan.com/stills/mascot-storyboard.webp</image:loc>
+      <image:title>NoGyaan Storyboard Pinboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://usenogyaan.com/stills/launch-thumbnail.jpg</image:loc>
+      <image:title>Inside NoGyaan Studio Launch Film Thumbnail</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://usenogyaan.com/stills/graphite-laces.webp</image:loc>
+      <image:title>Starting Line Sprinter Lacing Carbon Spikes Storyboard Frame</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://usenogyaan.com/pricing</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://usenogyaan.com/stills/nogyaan-social-preview.jpg</image:loc>
+      <image:title>NoGyaan Free Local MCP &amp; Commercial BYOK Studio Pricing</image:title>
+    </image:image>
+  </url>
+</urlset>
+

@@ -1,0 +1,433 @@
+/* Direct a Campaign Section — Editorial Paper Desk, Lime Marker Highlights & Slate Tabs */
+#direct-study.direct-section {
+  background-color: #ece8dc;
+  background-image: radial-gradient(rgba(93, 91, 78, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: #24251e;
+  border-top: 1px solid #b5af9b;
+  border-bottom: 1px solid #b5af9b;
+  padding: clamp(44px, 6vw, 88px) 6vw;
+}
+
+.direct-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* Section Masthead + Call Sheet */
+.direct-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.92fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 24px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 22px;
+}
+
+.direct-title-col {
+  min-width: 0;
+}
+
+.direct-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.direct-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.direct-badge {
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #545344;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#direct-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.8vw, 90px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#direct-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#direct-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.05em;
+  height: 0.16em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+#direct-study .treatment-guide {
+  margin: 0;
+  font-size: clamp(15.5px, 1.18vw, 18px);
+  line-height: 1.55;
+  max-width: 56ch;
+  color: #2b2d24;
+}
+
+#direct-study kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font: 700 12px/1.35 Consolas, monospace;
+  background: #fffcf3;
+  color: #16201a;
+  border: 1px solid #6b6859;
+  border-radius: 2px;
+  box-shadow: 0 2px 0 #aba491;
+  vertical-align: 1px;
+}
+
+/* Stacked Paper Call Sheet (Sample Loader + Keystroke Guide) */
+.direct-callsheet {
+  position: relative;
+  min-width: 0;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 20px 22px;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593, 7px 9px 0 #d5d0bf;
+}
+
+.direct-callsheet::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 9%;
+  width: 76px;
+  height: 20px;
+  background: #d7caa9d1;
+  transform: rotate(3.5deg);
+  clip-path: polygon(2% 0, 100% 3%, 97% 100%, 0 95%);
+}
+
+.callsheet-keys small {
+  display: block;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+  margin-bottom: 8px;
+}
+
+.keycap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  color: #36392e;
+}
+
+#direct-study .session-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 14px 0 0;
+  border-top: 1px dashed #8b8976;
+}
+
+#direct-study .session-loader label {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.loader-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#direct-study #session-sample {
+  flex: 1 1 150px;
+  min-width: 0;
+  background: #fffcf3;
+  color: #16201a;
+  border: 1px solid #545344;
+  border-radius: 1px;
+  padding: 9px 11px;
+  font: 600 14.5px/1.3 "Segoe UI", Arial, sans-serif;
+}
+
+#direct-study #load-sample {
+  background: #232c23;
+  color: #ffffff;
+  border: 1px solid #232c23;
+  border-radius: 1px;
+  padding: 9px 15px;
+  font: 600 14.5px/1.3 "Segoe UI", Arial, sans-serif;
+  box-shadow: 2px 2px 0 #aba491;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+#direct-study #load-sample:hover {
+  background: #405820;
+  border-color: #405820;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #232c23;
+}
+
+/* Creative Stage Tabs (#phases) — Physical Storyboard Index Rail */
+#direct-study #phases {
+  counter-reset: stage;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  border: 0;
+  color: #4c4d3f;
+}
+
+#direct-study #phases li {
+  counter-increment: stage;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 12px;
+  background: #f4f0e3;
+  border: 1px dashed #9d9783;
+  border-radius: 2px;
+  font: 600 14.5px/1.2 "Segoe UI", Arial, sans-serif;
+  color: #59594a;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+#direct-study #phases li::before {
+  content: "0" counter(stage);
+  font: 700 11px/1 Consolas, monospace;
+  letter-spacing: 0.04em;
+  color: #6e6c5a;
+  padding: 3px 5px;
+  background: rgba(255, 252, 243, 0.8);
+  border: 1px solid #c9c3af;
+  flex-shrink: 0;
+}
+
+#direct-study #phases li[data-done] {
+  background: #eff4df;
+  border: 1px solid #637a35;
+  color: #2b3c18;
+}
+
+#direct-study #phases li[data-done]::before {
+  background: #c0ed78;
+  border-color: #637a35;
+  color: #16201a;
+}
+
+#direct-study #phases li[data-done]::after {
+  content: "✓";
+  margin-left: auto;
+  font: 700 12px/1 system-ui;
+  color: #405820;
+}
+
+#direct-study #phases li[aria-current] {
+  background: #fbf6e9;
+  border: 1px solid #232c23;
+  color: #16201a;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 2px 3px 0 #232c23;
+  transform: translateY(-2px);
+  background-image: linear-gradient(176deg, transparent 58%, #c0ed78 59% 88%, transparent 89%);
+}
+
+#direct-study #phases li[aria-current]::before {
+  background: #232c23;
+  border-color: #232c23;
+  color: #c0ed78;
+  font-style: normal;
+}
+
+/* Keep untouched #desk chat layout at full shell width */
+#direct-study .flow-layout {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+/* Shot Board Results & Director's Note inside #direct-study */
+#direct-study .session-results {
+  margin-top: 34px;
+  padding: 28px 0 0;
+  border-top: 3px double #5d5b4e;
+}
+
+.results-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-bottom: 18px;
+}
+
+#direct-study #results-title {
+  margin: 0;
+  font: 650 clamp(28px, 3.2vw, 46px)/1.02 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.055em;
+  color: #16201a;
+}
+
+#direct-study #results-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.08em/1 Georgia, serif;
+  isolation: isolate;
+  padding-right: 3px;
+}
+
+#direct-study #results-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.04em;
+  height: 0.17em;
+  background: #c0ed78;
+  z-index: -1;
+}
+
+#direct-study #results-note {
+  margin: 0;
+  font-size: 15px;
+  color: #4b4c3f;
+  max-width: 58ch;
+}
+
+#direct-study .result-card {
+  background: #fbf6e9;
+  border: 1px solid #807d6a;
+  border-radius: 2px;
+  padding: 10px;
+  box-shadow: 2px 3px 0 #d5d0bf;
+  display: flex;
+  flex-direction: column;
+}
+
+#direct-study .result-card button {
+  margin-top: auto;
+  align-self: flex-start;
+  background: #232c23;
+  color: #ffffff;
+  border: 1px solid #232c23;
+  padding: 8px 12px;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#direct-study .result-card button:hover {
+  background: #405820;
+  border-color: #405820;
+}
+
+#direct-study .flow-note {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  border-left: 5px solid #637a35;
+  box-shadow: 3px 4px 0 #d5d0be;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 8px 28px;
+}
+
+#direct-study .flow-note h3 {
+  margin: 0;
+  font: italic 400 22px/1.2 Georgia, serif;
+  color: #16201a;
+}
+
+#direct-study .flow-note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #36392e;
+  max-width: 72ch;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1040px) {
+  .direct-head {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  #direct-study #phases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  #direct-study .flow-note {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  #direct-study #phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #direct-study #phases li {
+    padding: 9px 10px;
+    font-size: 13.5px;
+  }
+
+  .direct-callsheet {
+    padding: 16px;
+  }
+
+  #direct-study .flow-note {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 440px) {
+  #direct-study #results-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  #direct-study #load-sample {
+    width: 100%;
+    text-align: center;
+  }
+}

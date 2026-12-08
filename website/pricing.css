@@ -1,0 +1,935 @@
+/* NoGyaan Pricing & Full Commercial Roadmap Page */
+.pricing-main {
+  background: #ffffff;
+  color: #16201a;
+}
+
+.pricing-shell {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+header nav a[aria-current="page"] {
+  position: relative;
+  font-weight: 700;
+  color: #16201a;
+}
+
+header nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background: #9aea59;
+}
+
+/* Section Reset Guard */
+#pricing-hero :where(button),
+#compare :where(button),
+#value :where(button),
+#cloud-access :where(button) {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font: inherit;
+}
+
+#pricing-hero :where(p, pre),
+#compare :where(p),
+#value :where(p),
+#cloud-access :where(p, pre) {
+  margin: 0;
+  max-width: none;
+}
+
+/* 1. Pricing Masthead & Plan Lineup */
+.pricing-hero {
+  background: #ffffff;
+  padding: clamp(40px, 5.5vw, 84px) 6vw clamp(48px, 6vw, 88px);
+}
+
+.pricing-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.92fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 56px);
+  padding-bottom: 26px;
+  border-bottom: 3px double #5d5b4e;
+  margin-bottom: 24px;
+}
+
+.pricing-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.pricing-eyebrow small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.pricing-badge {
+  display: inline-block;
+  font: 700 11px/1.2 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #405820;
+  box-shadow: 1px 2px 0 #aba491;
+}
+
+#pricing-title {
+  margin: 12px 0 14px;
+  max-width: none;
+  font: 650 clamp(40px, 5.8vw, 90px)/0.95 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.072em;
+  color: #16201a;
+}
+
+#pricing-title i {
+  position: relative;
+  display: inline-block;
+  font: italic 400 1.07em/0.98 Georgia, serif;
+  letter-spacing: -0.06em;
+  isolation: isolate;
+  padding-right: 4px;
+}
+
+#pricing-title i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.17em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.pricing-lead {
+  font-size: clamp(16px, 1.18vw, 18.5px);
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 58ch;
+}
+
+.pricing-status-card {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 16px 18px;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593;
+  display: grid;
+  gap: 12px;
+}
+
+.status-pill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-pill-row small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #405820;
+}
+
+.status-pill-row span {
+  font: 700 11px/1.2 Consolas, monospace;
+  padding: 3px 8px;
+  background: #16201a;
+  color: #c0ed78;
+}
+
+.pricing-status-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2b2f28;
+}
+
+.currency-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 10px;
+  border-top: 1px dashed #b5af9b;
+}
+
+.currency-bar small {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  color: #535343;
+}
+
+.currency-toggle {
+  display: inline-flex;
+  border: 1px solid #545344;
+  background: #fffcf3;
+}
+
+#pricing-hero .currency-toggle button {
+  padding: 6px 11px;
+  font: 700 12px/1.2 Consolas, monospace;
+  cursor: pointer;
+  color: #2b2f28;
+}
+
+#pricing-hero .currency-toggle button[aria-pressed="true"] {
+  background: #16201a;
+  color: #c0ed78;
+}
+
+/* Availability Strip */
+.byok-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 13px 18px;
+  margin-bottom: 26px;
+  background: #f3efe4;
+  border: 1px solid #978f7b;
+  border-left: 4px solid #9aea59;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #16201a;
+}
+
+.byok-strip strong {
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #16201a;
+  color: #c0ed78;
+  padding: 3px 8px;
+  margin-right: 8px;
+}
+
+/* 4-Tier Grid */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 3px 4px 0 #eee8d9, 4px 5px 0 #aba593;
+}
+
+.plan-card--live {
+  border-color: #405820;
+  box-shadow: 3px 4px 0 #e6efcf, 4px 5px 0 #405820;
+}
+
+.plan-card--founding {
+  background: #16201a;
+  color: #fbf6e9;
+  border-color: #2b3830;
+  box-shadow: 4px 5px 0 #9aea59, 8px 9px 0 #b5af9b;
+}
+
+.plan-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 11px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #b5af9b;
+}
+
+.plan-card--founding .plan-card-top {
+  border-bottom-color: #39483e;
+}
+
+.plan-state {
+  font: 700 10.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: #e6e3d8;
+  color: #2b2f28;
+  border: 1px solid #8b8976;
+}
+
+.plan-state--now {
+  background: #c0ed78;
+  color: #16201a;
+  border-color: #405820;
+}
+
+.plan-state--founding {
+  background: #9aea59;
+  color: #16201a;
+  border-color: #9aea59;
+}
+
+.plan-state--roadmap {
+  background: #fffcf3;
+  color: #535343;
+}
+
+.plan-tier-num {
+  font: 700 11.5px/1.2 Consolas, monospace;
+  color: #6b6859;
+}
+
+.plan-card--founding .plan-tier-num {
+  color: #c0ed78;
+}
+
+.plan-card h3 {
+  margin: 0 0 4px;
+  font: 700 24px/1.15 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.plan-target {
+  font: 13.5px/1.4 "Segoe UI", Arial, sans-serif;
+  color: #535343;
+  margin-bottom: 14px;
+}
+
+.plan-card--founding .plan-target {
+  color: #c7cec1;
+}
+
+.plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.plan-price {
+  font: 700 clamp(32px, 3vw, 42px)/1 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.plan-cadence {
+  font: 13px/1.3 Consolas, monospace;
+  color: #535343;
+}
+
+.plan-card--founding .plan-cadence {
+  color: #d0d5c8;
+}
+
+.plan-alt-price {
+  font: 13px/1.3 Consolas, monospace;
+  color: #6b6859;
+  margin-bottom: 12px;
+}
+
+.plan-card--founding .plan-alt-price {
+  color: #c0ed78;
+}
+
+.plan-goal {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #2b2f28;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed #b5af9b;
+}
+
+.plan-card--founding .plan-goal {
+  color: #ece8dc;
+  border-bottom-color: #39483e;
+}
+
+.plan-bullets {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+
+.plan-bullets li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.plan-bullets li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+  color: #405820;
+}
+
+.plan-card--founding .plan-bullets li::before {
+  color: #c0ed78;
+}
+
+.plan-cta {
+  margin-top: auto;
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 14px;
+  font: 700 14px/1.25 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.plan-cta--primary {
+  background: #16201a;
+  color: #fbf6e9;
+  border: 1px solid #16201a;
+  box-shadow: 2px 3px 0 #aba491;
+}
+
+.plan-cta--primary:hover {
+  background: #405820;
+  border-color: #405820;
+}
+
+#pricing-hero .plan-cta--lime {
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #c0ed78;
+  box-shadow: 2px 3px 0 #0a0f0c;
+}
+
+#pricing-hero .plan-cta--lime:hover {
+  background: #9aea59;
+  border-color: #9aea59;
+}
+
+#pricing-hero .plan-cta--outline {
+  background: #fffcf3;
+  color: #16201a;
+  border: 1px solid #545344;
+  box-shadow: 2px 3px 0 #d5d0bf;
+}
+
+#pricing-hero .plan-cta--outline:hover {
+  background: #16201a;
+  color: #c0ed78;
+  border-color: #16201a;
+}
+
+/* 2. Feature Comparison Matrix */
+.compare-section {
+  background-color: #ece8dc;
+  background-image: radial-gradient(rgba(93, 91, 78, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-top: 1px solid #b5af9b;
+  border-bottom: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 92px) 6vw;
+}
+
+.section-subhead {
+  margin-bottom: 24px;
+}
+
+.section-subhead small {
+  font: 13px/1.4 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #535343;
+}
+
+.section-subhead h2 {
+  margin: 10px 0 10px;
+  max-width: none;
+  font: 650 clamp(34px, 4.4vw, 62px)/0.98 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.06em;
+  color: #16201a;
+}
+
+.section-subhead h2 i {
+  font: italic 400 1.05em/1 Georgia, serif;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.section-subhead h2 i::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.16em;
+  background: #9aea59;
+  transform: rotate(-1.5deg);
+  z-index: -1;
+}
+
+.section-subhead p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #2b2f28;
+  max-width: 60ch;
+}
+
+.compare-table-wrap {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 4px 5px 0 #d5d0bf;
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+.compare-table thead th {
+  background: #16201a;
+  color: #fbf6e9;
+  padding: 15px 16px;
+  border-right: 1px solid #2e3b33;
+  vertical-align: bottom;
+}
+
+.compare-table thead th:last-child {
+  border-right: 0;
+}
+
+.compare-table thead th small {
+  display: block;
+  font: 700 11px/1.2 Consolas, monospace;
+  color: #c0ed78;
+  margin-bottom: 4px;
+}
+
+.compare-table tbody th,
+.compare-table tbody td {
+  padding: 13px 16px;
+  border-top: 1px solid #d5d0bf;
+  border-right: 1px solid #e2ddce;
+  vertical-align: top;
+}
+
+.compare-table tbody td:last-child {
+  border-right: 0;
+}
+
+.compare-table tbody tr:nth-child(even) {
+  background: #f5f0e2;
+}
+
+.compare-table tbody th {
+  font-weight: 700;
+  color: #16201a;
+  width: 26%;
+}
+
+.compare-table tbody th span {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #535343;
+}
+
+.col-studio {
+  background: rgba(192, 237, 120, 0.14);
+}
+
+.td-strong {
+  font-weight: 700;
+  color: #16201a;
+}
+
+.td-free-badge {
+  display: inline-block;
+  font: 700 11px/1.2 Consolas, monospace;
+  padding: 2px 7px;
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #405820;
+  margin-bottom: 4px;
+}
+
+/* 3. Why Paid Workspace Pays for Itself */
+.value-section {
+  background: #ffffff;
+  padding: clamp(48px, 6.5vw, 88px) 6vw;
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
+}
+
+.value-card {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  padding: 22px;
+  box-shadow: 3px 4px 0 #d5d0bf;
+}
+
+.value-kicker {
+  display: inline-block;
+  font: 700 11px/1.2 Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  background: #16201a;
+  color: #c0ed78;
+  margin-bottom: 12px;
+}
+
+.value-card h3 {
+  margin: 0 0 8px;
+  font: 650 22px/1.18 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.04em;
+  color: #16201a;
+}
+
+.value-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #2b2f28;
+}
+
+/* 4. Current Free vs Cloud Pilot Waitlist Section */
+.pilot-section {
+  background: #e6e3d8;
+  border-top: 1px solid #b5af9b;
+  padding: clamp(48px, 6.5vw, 90px) 6vw;
+}
+
+.pilot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: stretch;
+}
+
+.pilot-card {
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 30px);
+  display: flex;
+  flex-direction: column;
+}
+
+.pilot-card--free {
+  background: #fbf6e9;
+  border: 1px solid #978f7b;
+  box-shadow: 3px 4px 0 #d5d0bf;
+}
+
+.pilot-card--reserve {
+  background: #16201a;
+  color: #fbf6e9;
+  border: 1px solid #2b3830;
+  box-shadow: 4px 5px 0 #b5af9b, 8px 10px 0 #d5d0bf;
+}
+
+.pilot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed #8b8976;
+  font: 700 11.5px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #535343;
+}
+
+.pilot-card--reserve .pilot-bar {
+  border-bottom-color: #39483e;
+  color: #c0ed78;
+}
+
+.pilot-card h3 {
+  margin: 0 0 8px;
+  font: 650 clamp(26px, 2.6vw, 36px)/1.05 "Segoe UI", Arial, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.pilot-card h3 i {
+  font: italic 400 1.05em/1 Georgia, serif;
+}
+
+.pilot-card--reserve h3 i {
+  color: #c0ed78;
+}
+
+.pilot-desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+  color: #2b2f28;
+}
+
+.pilot-card--reserve .pilot-desc {
+  color: #d0d5c8;
+}
+
+.pilot-free-list {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.pilot-free-list li {
+  padding: 10px 12px;
+  background: #fffcf3;
+  border: 1px solid #b5af9b;
+}
+
+.pilot-free-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.pilot-free-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #16201a;
+  color: #fbf6e9;
+  padding: 11px 18px;
+  font: 700 14.5px/1.25 "Segoe UI", Arial, sans-serif;
+  box-shadow: 2px 3px 0 #aba491;
+}
+
+.pilot-free-btn:hover {
+  background: #405820;
+}
+
+.pilot-gh-link {
+  font-weight: 700;
+  font-size: 14px;
+  color: #405820;
+  text-underline-offset: 4px;
+}
+
+.service-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+#cloud-access .service-tabs button {
+  padding: 9px 14px;
+  font: 700 12.5px/1.2 Consolas, monospace;
+  letter-spacing: 0.04em;
+  background: #232c23;
+  color: #d0d5c8;
+  border: 1px solid #3f4f44;
+  cursor: pointer;
+}
+
+#cloud-access .service-tabs button[aria-selected="true"] {
+  background: #c0ed78;
+  color: #16201a;
+  border-color: #c0ed78;
+}
+
+.pilot-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pilot-field {
+  margin-bottom: 12px;
+}
+
+.pilot-form-row .pilot-field {
+  margin-bottom: 0;
+}
+
+.pilot-field label {
+  display: block;
+  font: 700 11px/1.3 Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: #c0ed78;
+  margin-bottom: 5px;
+}
+
+.pilot-field select,
+.pilot-field input,
+.pilot-field textarea {
+  width: 100%;
+  background: #232c23;
+  color: #fbf6e9;
+  border: 1px solid #4d5d51;
+  padding: 9px 11px;
+  font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+}
+
+.pilot-field textarea {
+  resize: vertical;
+  min-height: 62px;
+}
+
+.pilot-field input::placeholder,
+.pilot-field textarea::placeholder {
+  color: #93a095;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-status {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  font: 13.5px/1.45 "Segoe UI", Arial, sans-serif;
+  border: 1px solid #39483e;
+  background: #232c23;
+  color: #ece8dc;
+}
+
+.form-status[data-state="success"] {
+  background: #1f331d;
+  border-color: #9aea59;
+  color: #d9f6aa;
+}
+
+.form-status[data-state="error"] {
+  background: #381e1c;
+  border-color: #ff9162;
+  color: #ffd3bf;
+}
+
+.pilot-actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+#cloud-access .pilot-submit-btn {
+  background: #c0ed78;
+  color: #16201a;
+  border: 1px solid #c0ed78;
+  padding: 11px 18px;
+  font: 700 14.5px/1.25 "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 #0a0f0c;
+}
+
+#cloud-access .pilot-submit-btn:hover:not(:disabled) {
+  background: #9aea59;
+  border-color: #9aea59;
+}
+
+#cloud-access .pilot-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.pilot-note {
+  font-size: 13px;
+  color: #c7cec1;
+}
+
+.pilot-live-pill {
+  font: 700 11.5px/1.3 Consolas, monospace;
+  color: #16201a;
+  background: #c0ed78;
+  padding: 3px 8px;
+}
+
+/* 5. Pricing FAQ (AEO) */
+.pricing-faq-section {
+  background: #ffffff;
+  border-top: 1px solid #b5af9b;
+  padding: clamp(48px, 6vw, 84px) 6vw;
+}
+
+.pricing-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1140px) {
+  .plan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .value-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .pricing-head,
+  .pilot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .plan-grid,
+  .pilot-form-row,
+  .pricing-faq-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
