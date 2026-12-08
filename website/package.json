@@ -6,8 +6,6 @@
     "node": ">=18"
   },
   "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs"
+    "dev": "node local-dev.mjs"
   }
 }
-

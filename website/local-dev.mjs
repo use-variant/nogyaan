@@ -61,7 +61,8 @@ export function createWebsiteServer() {
       !safeTarget.startsWith(__dirname + path.sep) ||
       segments[0] === "api" ||
       segments.some((s) => s.startsWith(".")) ||
-      segments[0] === "server.mjs"
+      segments[0] === "local-dev.mjs" ||
+      segments[0] === "package.json"
     ) {
       res.statusCode = 403;
       res.end("Forbidden");

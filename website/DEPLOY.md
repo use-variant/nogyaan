@@ -4,7 +4,7 @@
 - **Static marketing + pricing site**: `index.html`, `pricing.html`, `sections.css`, `pricing.css`, `pricing.js`, `board.js`
 - **Vercel Serverless API**: `api/waitlist.js` (`GET` aggregate stats, `POST` Cloud Wishlist & Founding Tier submissions)
 - **Supabase Postgres schema**: `supabase-schema.sql`
-- **Local full-stack preview server**: `server.mjs` (`npm run dev` inside `website/`, saves test leads to `website/.data/leads.jsonl`)
+- **Local full-stack preview server**: `local-dev.mjs` (`npm run dev` inside `website/`, saves test leads to `website/.data/leads.jsonl`)
 
 ## 1. Set Up Supabase Table
 1. Open your Supabase project -> **SQL Editor**.
@@ -32,7 +32,7 @@
 ## 4. Test Locally Before Deploying
 ```bash
 cd website
-node server.mjs
+node local-dev.mjs
 ```
 Open `http://127.0.0.1:3000/pricing.html`. Without cloud env vars set, local test leads save to `website/.data/leads.jsonl` (gitignored).
 

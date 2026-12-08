@@ -100,7 +100,7 @@
           const errMsg =
             (data && data.error) ||
             (window.location?.protocol === "file:"
-              ? "Run website via local dev server (`node website/server.mjs`) or Vercel to submit."
+              ? "Run website via local dev server (`node website/local-dev.mjs`) or Vercel to submit."
               : "Could not submit right now. Please try again.");
           setStatus(statusEl, "error", errMsg);
         } else {
@@ -118,7 +118,7 @@
           statusEl,
           "error",
           window.location?.protocol === "file:"
-            ? "Offline file preview: start `node website/server.mjs` or host on Vercel to submit."
+            ? "Offline file preview: start `node website/local-dev.mjs` or host on Vercel to submit."
             : "Network error while saving your request. Please retry."
         );
       } finally {
