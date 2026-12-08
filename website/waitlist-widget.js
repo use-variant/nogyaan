@@ -105,6 +105,12 @@
           setStatus(statusEl, "error", errMsg);
         } else {
           if (data.counts) updateCounts(data.counts);
+          if (typeof window.va === "function") {
+            window.va("event", {
+              name: payload.kind === "founding" ? "founding_connect" : "wishlist_signup",
+              data: { plan: payload.plan_interest || "studio", currency: payload.currency || "usd" }
+            });
+          }
           setStatus(statusEl, "success", data.message || "You’re on the list!");
           const emailKeep = payload.email;
           form.reset();

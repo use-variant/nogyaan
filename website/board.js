@@ -107,10 +107,13 @@ function renderSetupState() {
   }
 }
 
-async function copyTextWithFeedback(text, btn, defaultLabel, copiedLabel, fallbackNode) {
+async function copyTextWithFeedback(text, btn, defaultLabel, copiedLabel, fallbackNode, trackEventName) {
   if (!btn) return;
   try {
     await navigator.clipboard.writeText(text);
+    if (trackEventName && typeof window.va === "function") {
+      window.va("event", { name: trackEventName, data: { client: activeClient } });
+    }
     btn.textContent = copiedLabel;
     btn.classList.add("is-copied");
     setTimeout(() => {
@@ -156,7 +159,8 @@ if (el("copy")) {
       el("copy"),
       "Copy Install NoGyaan prompt",
       "Copied!",
-      el("prompt")
+      el("prompt"),
+      "copy_setup_prompt"
     );
   });
 }
@@ -168,7 +172,8 @@ if (el("copy-cli")) {
       el("copy-cli"),
       "Copy snippet",
       "Copied!",
-      el("setup-cli")
+      el("setup-cli"),
+      "copy_setup_cli"
     );
   });
 }
@@ -180,7 +185,8 @@ if (el("copy-mcpb-starter")) {
       el("copy-mcpb-starter"),
       "Copy starter prompt",
       "Copied!",
-      null
+      null,
+      "copy_mcpb_starter"
     );
   });
 }

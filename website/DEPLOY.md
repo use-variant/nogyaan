@@ -29,7 +29,11 @@
    - `FOUNDING_SPOTS_TOTAL` (optional, default `10`)
 5. Deploy! Test `https://your-site.vercel.app/pricing` cleanly with both **Join Cloud Wishlist** and **Connect for Founding Tier**.
 
-## 4. Test Locally Before Deploying
+## 4. Enable Vercel Web Analytics
+1. Open your project in the Vercel Dashboard -> **Analytics** tab -> click **Enable** (`index.html` and `pricing.html` already wire `/_vercel/insights/script.js` and `window.va`).
+2. Redeploy once after enabling if `https://your-site.vercel.app/_vercel/insights/script.js` returns `404` on the initial deploy.
+
+## 5. Test Locally Before Deploying
 ```bash
 cd website
 node local-dev.mjs
